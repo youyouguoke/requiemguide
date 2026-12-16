@@ -4,30 +4,43 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import VerificationBlock from '../../components/VerificationBlock.astro';
 import { Icon } from 'astro-icon/components';
 
-const title = 'Resident Evil Requiem Walkthrough - Chapter Overview | Requiem Guide';
-const description = 'Resident Evil Requiem chapter overview: story structure from Wrenwood Hotel to the ARK, with links to verified puzzle solutions and boss guides for each stretch of the game.';
+// Date this page's content was actually last revised (fact registry audit date).
+const lastModified = '2026-09-21';
+
+const title = 'Resident Evil Requiem Walkthrough: Complete Chapter-by-Chapter Guide | Requiem Guide';
+const description =
+  'The complete Resident Evil Requiem walkthrough: all 8 chapters from the Wrenwood Hotel to the ARK finale, with puzzle solutions, boss strategies, collectible locations and character guides for Grace and Leon.';
 
 // Chapter structure per Rock Paper Shotgun's walkthrough (post-release).
 // Note: RE Requiem has no in-game chapter select; chapter numbers are a guide convention.
+// Facts sourced from src/data/facts/story.json, bosses.json, puzzles.json, progression.json.
 const chapters = [
   {
     num: 1,
     name: 'Wrenwood Hotel & Elbridge',
     area: 'Opening — Grace Ashcroft',
-    detail: 'The investigation begins at the Wrenwood Hotel before the trail leads to Rhodes Hill.',
+    detail:
+      'FBI analyst Grace Ashcroft investigates the Wrenwood Hotel, where her mother Alyssa Ashcroft died years earlier. This opening stretch teaches Grace\'s first-person stealth loop: scavenging is tight, combat is a last resort, and the East Wing Key on the reception desk is the first story-critical pickup.',
+    links: [{ href: '/items/east-wing-key', label: 'East Wing Key' }],
   },
   {
     num: 2,
     name: 'Rhodes Hill Care Center — First Exploration',
     area: 'The Girl encounters',
-    detail: 'First exploration of the Care Center. The Girl (Shadow Ghost) stalks these corridors.',
+    detail:
+      'The trail leads to Rhodes Hill Care Center, where Grace first explores the East and West Wings. The Girl — the stalker players call the Shadow Ghost — haunts the dark corridors and reacts to sound; light is your only defense. Leon\'s early segments here include the Chunk and Blister Borne fights.',
     boss: { slug: 'shadow-ghost', label: 'The Girl (Shadow Ghost)' },
+    links: [
+      { href: '/bosses/chunk', label: 'Chunk' },
+      { href: '/bosses/blister-borne', label: 'Blister Borne' },
+    ],
   },
   {
     num: 3,
     name: 'Rhodes Hill — The Quartz Pieces',
     area: 'Care Center East & West Wings',
-    detail: 'Find the Moon, Sun, and Star Quartz puzzle boxes and open the Central Hall mechanism.',
+    detail:
+      'The biggest puzzle stretch of the game: collect the Moon, Sun and Star Quartz from their puzzle boxes, chain the ID Wristband upgrades (the Level 2 Wristband comes from reviving the Examination Room corpse; Level 3 is looted from the Security Manager\'s body), free Emily so she can read the Braille code, then open the Central Hall mechanism to reach the Courtyard.',
     links: [
       { href: '/puzzles/moon-quartz-box', label: 'Moon Quartz Box' },
       { href: '/puzzles/sun-quartz-box', label: 'Sun Quartz Box' },
@@ -41,35 +54,61 @@ const chapters = [
     num: 4,
     name: 'Rhodes Hill — Basement',
     area: 'Emily rescue sequence',
-    detail: 'The route continues below the Care Center, including the sequence where Emily is rescued.',
+    detail:
+      'The route continues below the Care Center, including the sequence where Emily is rescued — the same sequence after which she hands over the Star Quartz. The Basement safe here (code clue only obtainable later, as Leon in the Attic) is an easy miss; check the safe-codes guide before moving on.',
+    links: [{ href: '/puzzles/safe-codes', label: 'Basement Safe Code' }],
   },
   {
     num: 5,
     name: 'Rhodes Hill — Helipad & Water Treatment Plant',
     area: 'Grace',
-    detail: 'The helicopter escape goes wrong; the Water Treatment Plant holds the last stretch of the Care Center.',
+    detail:
+      'The helicopter escape from the Care Center goes wrong: the crash kills Reed and leaves Emily badly injured. The Girl reappears at the Water Treatment Plant — still weak to light — and Emily\'s scripted mutation forces Leon to step in. None of this branches the story; the ending is decided much later.',
     boss: { slug: 'emily-transformed', label: 'Emily (Transformed)' },
+    links: [{ href: '/bosses/shadow-ghost', label: 'The Girl — Final Encounter' }],
   },
   {
     num: 6,
     name: 'East Raccoon City',
     area: 'Leon S. Kennedy',
-    detail: 'Leon\'s campaign through the ruined city, including the giant spider boss.',
+    detail:
+      'Leon\'s campaign through the ruined city shifts to third-person action built on RE4-style combat and parries. Near a ruined building he is ambushed by the Titan Spinner, a giant spider whose armored carapace shrugs off handguns — the orange cluster on its abdomen is the weak point. The city\'s Supply Box sells the Silencer 9 and 990-TAC.',
     boss: { slug: 'titan-spinner', label: 'Titan Spinner' },
+    links: [{ href: '/characters/leon-kennedy', label: 'Leon S. Kennedy profile' }],
   },
   {
     num: 7,
     name: 'Raccoon City Center',
     area: 'RPD & Orphanage',
-    detail: 'The RPD and Orphanage sections, including Tyrant T-501 pursuit encounters.',
+    detail:
+      'Leon reaches the RPD and Orphanage, pursued by Tyrant T-501 in a chase reminiscent of Resident Evil 2\'s Mr. X. The RPD also hides optional side puzzles: the S.T.A.R.S. Office briefcase (code RRR, Power Shades Charm) and Barry\'s Scavenger Hunt for the S.T.A.R.S. Emblem Charm.',
+    links: [{ href: '/items/collectibles', label: 'Collectibles & Charms' }],
   },
   {
     num: 8,
     name: 'The ARK',
     area: 'Finale',
-    detail: 'Archives, Bioweapon Repository, and the final confrontation. Your last choice decides the ending.',
+    detail:
+      'Plant 43 blocks the ARK entrance, The Commander guards the interior (parry his melee to stagger him and loot the Mortal Edge), and Victor Gideon mutates into the two-phase final boss. Afterward, one choice at the central console — release or destroy Elpis — decides which of the two endings you get.',
     link: { href: '/story/endings', label: 'Endings explained (spoilers)' },
   },
+];
+
+const puzzleEntries = [
+  { href: '/puzzles/moon-quartz-box', label: 'Moon Quartz Puzzle Box', note: 'Chairman\'s Office, West Wing 2F' },
+  { href: '/puzzles/sun-quartz-box', label: 'Sun Quartz Puzzle Box', note: 'Lead Researcher\'s Office, East Wing 2F' },
+  { href: '/puzzles/star-quartz-box', label: 'Star Quartz Puzzle Box', note: 'Security Manager\'s Office — Emily reads the Braille' },
+  { href: '/puzzles/central-hall-quartz', label: 'Central Hall Quartz Mechanism', note: 'Opens the way to the Courtyard' },
+  { href: '/puzzles/safe-codes', label: 'All Safe Codes', note: '5 safes; codes change on Insanity' },
+  { href: '/puzzles/blood-analyzer', label: 'Blood Analyzer Puzzles', note: 'Crafting recipes incl. permanent health upgrade' },
+];
+
+const bossEntries = [
+  { href: '/bosses/shadow-ghost', label: 'The Girl (Shadow Ghost)', note: 'Care Center & Water Treatment Plant — weak to light' },
+  { href: '/bosses/chunk', label: 'Chunk', note: 'East Wing (optional) & the Attic' },
+  { href: '/bosses/blister-borne', label: 'Blister Borne', note: 'Chapel courtyard — pop the orange cysts' },
+  { href: '/bosses/emily-transformed', label: 'Emily (Transformed)', note: 'Scripted encounter at the Water Treatment Plant' },
+  { href: '/bosses/titan-spinner', label: 'Titan Spinner', note: 'East Raccoon City — orange abdomen weak point' },
 ];
 
 const keywords = [
@@ -77,6 +116,7 @@ const keywords = [
   'resident evil requiem chapter guide',
   'resident evil requiem all chapters',
   'resident evil requiem story order',
+  'resident evil requiem puzzle solutions',
 ];
 
 const breadcrumbSchema = {
@@ -94,60 +134,166 @@ const breadcrumbSchema = {
   description={description}
   keywords={keywords}
   currentPath="/walkthrough"
+  modifiedTime={new Date(lastModified)}
   extraSchema={[breadcrumbSchema]}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <Breadcrumb items={[{ label: 'Walkthrough', href: '/walkthrough' }]} />
 
-    <header class="mb-10">
+    <header class="mb-8">
       <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-horror-text mb-4">
         Resident Evil Requiem Walkthrough
       </h1>
-      <p class="text-lg text-horror-text-secondary leading-relaxed">
-        Story overview from the Wrenwood Hotel to the ARK finale, with direct links to the verified puzzle solutions and boss guides for each stretch. Use this page to orient yourself, then jump straight to the problem you are stuck on.
+      <p class="text-lg text-horror-text-secondary leading-relaxed mb-3">
+        The complete Resident Evil Requiem walkthrough, chapter by chapter, from Grace Ashcroft\'s investigation at the
+        Wrenwood Hotel to Leon\'s last stand in the ARK. Each chapter below covers what happens, where you can get
+        stuck, and links straight to the verified puzzle solution, boss strategy or item guide you need — so you can
+        jump to the exact problem instead of scrolling a full transcript.
+      </p>
+      <p class="text-sm text-horror-text-muted">
+        Last updated: <time datetime={lastModified}>{lastModified}</time>
       </p>
     </header>
 
+    <nav aria-label="Walkthrough quick links" class="mb-10">
+      <h2 class="text-xl font-bold text-horror-text mb-3">Jump to a Section</h2>
+      <div class="flex flex-wrap gap-2">
+        <a href="#chapters" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-horror-border text-sm text-horror-text-secondary hover:border-horror-red/60 hover:text-horror-text transition-colors">
+          <Icon name="lucide:list-ordered" class="w-4 h-4 text-horror-red" /> All Chapters
+        </a>
+        <a href="#puzzles" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-horror-border text-sm text-horror-text-secondary hover:border-horror-red/60 hover:text-horror-text transition-colors">
+          <Icon name="lucide:puzzle" class="w-4 h-4 text-horror-red" /> Puzzle Solutions
+        </a>
+        <a href="#bosses" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-horror-border text-sm text-horror-text-secondary hover:border-horror-red/60 hover:text-horror-text transition-colors">
+          <Icon name="lucide:skull" class="w-4 h-4 text-horror-red" /> Boss Guides
+        </a>
+        <a href="#collectibles" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-horror-border text-sm text-horror-text-secondary hover:border-horror-red/60 hover:text-horror-text transition-colors">
+          <Icon name="lucide:map-pin" class="w-4 h-4 text-horror-red" /> Collectibles & Items
+        </a>
+        <a href="#characters" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-horror-border text-sm text-horror-text-secondary hover:border-horror-red/60 hover:text-horror-text transition-colors">
+          <Icon name="lucide:users" class="w-4 h-4 text-horror-red" /> Characters
+        </a>
+      </div>
+    </nav>
+
     <div class="rounded-xl border border-horror-border bg-horror-surface p-4 sm:p-5 mb-10 text-sm text-horror-text-secondary leading-relaxed">
-      <strong class="text-horror-text">Note on chapters:</strong> Resident Evil Requiem has no in-game chapter select, so chapter numbers are a guide convention. The structure below follows the widely used post-release walkthrough convention.
+      <strong class="text-horror-text">Note on chapters:</strong> Resident Evil Requiem has no in-game chapter select,
+      so the chapter numbers below are a guide convention. The structure follows the widely used post-release
+      walkthrough convention, and the game alternates between Grace\'s first-person survival-horror segments and
+      Leon\'s third-person action segments roughly 50/50.
     </div>
 
-    <ol class="relative border-l border-horror-border ml-3 sm:ml-4 space-y-8 mb-12">
-      {chapters.map((ch) => (
-        <li class="relative pl-8 sm:pl-10">
-          <span class="absolute -left-4 sm:-left-5 top-0 w-8 h-8 rounded-full bg-horror-red/10 border border-horror-red/40 text-horror-red font-black flex items-center justify-center text-sm">
-            {ch.num}
-          </span>
-          <h2 class="text-xl sm:text-2xl font-bold text-horror-text mb-1" id={`ch-${ch.num}`}>
-            Chapter {ch.num}: {ch.name}
-          </h2>
-          <p class="text-sm text-horror-text-muted mb-2">{ch.area}</p>
-          <p class="text-horror-text-secondary leading-relaxed mb-3">{ch.detail}</p>
-          {ch.boss && (
-            <a href={`/bosses/${ch.boss.slug}`} class="inline-flex items-center gap-1.5 text-sm font-semibold text-horror-red hover:underline mb-2">
-              <Icon name="lucide:skull" class="w-4 h-4" />
-              Boss: {ch.boss.label}
-            </a>
-          )}
-          {ch.links && (
-            <div class="flex flex-wrap gap-2 mt-1">
-              {ch.links.map((l) => (
-                <a href={l.href} class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-horror-border text-xs sm:text-sm text-horror-text-secondary hover:border-horror-red/60 hover:text-horror-text transition-colors">
-                  <Icon name="lucide:puzzle" class="w-3.5 h-3.5 text-horror-red" />
-                  {l.label}
-                </a>
-              ))}
+    <section id="chapters" class="scroll-mt-28">
+      <h2 class="text-2xl font-bold text-horror-text mb-6">All Chapters in Order</h2>
+      <ol class="relative border-l border-horror-border ml-3 sm:ml-4 space-y-8 mb-12">
+        {chapters.map((ch) => (
+          <li class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-4 sm:-left-5 top-0 w-8 h-8 rounded-full bg-horror-red/10 border border-horror-red/40 text-horror-red font-black flex items-center justify-center text-sm">
+              {ch.num}
+            </span>
+            <h3 class="text-xl sm:text-2xl font-bold text-horror-text mb-1" id={`ch-${ch.num}`}>
+              Chapter {ch.num}: {ch.name}
+            </h3>
+            <p class="text-sm text-horror-text-muted mb-2">{ch.area}</p>
+            <p class="text-horror-text-secondary leading-relaxed mb-3">{ch.detail}</p>
+            {ch.boss && (
+              <a href={`/bosses/${ch.boss.slug}`} class="inline-flex items-center gap-1.5 text-sm font-semibold text-horror-red hover:underline mb-2 mr-4">
+                <Icon name="lucide:skull" class="w-4 h-4" />
+                Boss: {ch.boss.label}
+              </a>
+            )}
+            {ch.links && (
+              <div class="flex flex-wrap gap-2 mt-1">
+                {ch.links.map((l) => (
+                  <a href={l.href} class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-horror-border text-xs sm:text-sm text-horror-text-secondary hover:border-horror-red/60 hover:text-horror-text transition-colors">
+                    <Icon name="lucide:puzzle" class="w-3.5 h-3.5 text-horror-red" />
+                    {l.label}
+                  </a>
+                ))}
+              </div>
+            )}
+            {ch.link && (
+              <a href={ch.link.href} class="inline-flex items-center gap-1.5 text-sm font-semibold text-horror-red hover:underline">
+                {ch.link.label}
+                <Icon name="lucide:arrow-right" class="w-4 h-4" />
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="puzzles" class="scroll-mt-28 mb-12">
+      <h2 class="text-2xl font-bold text-horror-text mb-3">Puzzle Solutions</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-5">
+        Stuck on a puzzle box, safe or analyzer? Every verified solution is one click away — codes are fixed on each
+        difficulty, but they change on Insanity.
+      </p>
+      <div class="grid sm:grid-cols-2 gap-3">
+        {puzzleEntries.map((p) => (
+          <a href={p.href} class="block p-4 rounded-xl border border-horror-border bg-horror-surface hover:border-horror-red/50 transition-colors">
+            <div class="flex items-center gap-1.5 font-semibold text-horror-text mb-1">
+              <Icon name="lucide:puzzle" class="w-4 h-4 text-horror-red" />
+              {p.label}
             </div>
-          )}
-          {ch.link && (
-            <a href={ch.link.href} class="inline-flex items-center gap-1.5 text-sm font-semibold text-horror-red hover:underline">
-              {ch.link.label}
-              <Icon name="lucide:arrow-right" class="w-4 h-4" />
-            </a>
-          )}
-        </li>
-      ))}
-    </ol>
+            <div class="text-sm text-horror-text-muted">{p.note}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="bosses" class="scroll-mt-28 mb-12">
+      <h2 class="text-2xl font-bold text-horror-text mb-3">Boss Guides</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-5">
+        Weak points, recommended loadouts and phase-by-phase strategy for every major encounter. The full roster —
+        including fights without a dedicated page yet — is on the <a href="/bosses" class="text-horror-red font-semibold hover:underline">bosses overview</a>.
+      </p>
+      <div class="grid sm:grid-cols-2 gap-3">
+        {bossEntries.map((b) => (
+          <a href={b.href} class="block p-4 rounded-xl border border-horror-border bg-horror-surface hover:border-horror-red/50 transition-colors">
+            <div class="flex items-center gap-1.5 font-semibold text-horror-text mb-1">
+              <Icon name="lucide:skull" class="w-4 h-4 text-horror-red" />
+              {b.label}
+            </div>
+            <div class="text-sm text-horror-text-muted">{b.note}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="collectibles" class="scroll-mt-28 mb-12">
+      <h2 class="text-2xl font-bold text-horror-text mb-3">Collectibles & Key Items</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-5">
+        Antique Coins feed the early upgrade unlocks, the five safes hide fixed loot, and Mr. Raccoon memoriams,
+        files and charms are missable if you push past the points of no return. Track everything here:
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <a href="/items/collectibles" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-horror-border text-sm text-horror-text-secondary hover:border-horror-red/60 hover:text-horror-text transition-colors">
+          <Icon name="lucide:map-pin" class="w-3.5 h-3.5 text-horror-red" /> Collectibles Guide
+        </a>
+        <a href="/items/locations" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-horror-border text-sm text-horror-text-secondary hover:border-horror-red/60 hover:text-horror-text transition-colors">
+          <Icon name="lucide:map-pin" class="w-3.5 h-3.5 text-horror-red" /> Item Locations
+        </a>
+        <a href="/items" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-horror-border text-sm text-horror-text-secondary hover:border-horror-red/60 hover:text-horror-text transition-colors">
+          <Icon name="lucide:package" class="w-3.5 h-3.5 text-horror-red" /> All Items
+        </a>
+        <a href="/items/moon-quartz" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-horror-border text-sm text-horror-text-secondary hover:border-horror-red/60 hover:text-horror-text transition-colors">
+          <Icon name="lucide:gem" class="w-3.5 h-3.5 text-horror-red" /> Moon Quartz
+        </a>
+      </div>
+    </section>
+
+    <section id="characters" class="scroll-mt-28 mb-12">
+      <h2 class="text-2xl font-bold text-horror-text mb-3">Characters</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-5">
+        Requiem runs on two leads: Grace Ashcroft\'s fragile first-person stealth and Leon S. Kennedy\'s
+        close-quarters, parry-driven action. Backgrounds, relationships and chapter appearances are collected in the
+        <a href="/characters" class="text-horror-red font-semibold hover:underline mx-1">characters hub</a> — start
+        with the
+        <a href="/characters/leon-kennedy" class="text-horror-red font-semibold hover:underline">Leon S. Kennedy profile</a>
+        if his combat segments are where you\'re stuck.
+      </p>
+    </section>
 
     <VerificationBlock status="corroborated" lastChecked="September 2026" />
   </div>
