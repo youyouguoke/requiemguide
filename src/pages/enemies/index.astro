@@ -4,74 +4,46 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import VerificationBlock from '../../components/VerificationBlock.astro';
 import { Icon } from 'astro-icon/components';
 
-const title = 'Resident Evil Requiem Enemies - Full Roster | Requiem Guide';
-const description = 'The complete Resident Evil Requiem enemy roster: every infected, mutated creature, and bioweapon you will face, grouped by area. Boss encounters link to their dedicated guides.';
+const title = 'Resident Evil Requiem Enemies - Enemy Types & How to Beat Each | Requiem Guide';
+const description = 'Every Resident Evil Requiem enemy type, ordered by chapter: how to hide from The Girl, space and headshot common infected, what changes when Emily transforms, where the Titan Spinner belongs, and the resource rules that keep you alive.';
 
-// Roster cross-checked against Evil Resource's complete enemy list and GameSpot's enemy coverage (post-release).
-const groups = [
+// Enemy roster cross-checked against src/data/facts/bosses.json (Evil Resource list, verified 2026-09-21).
+const chapterOverview = [
   {
-    name: 'Rhodes Hill Infected',
-    note: 'The staff and patients of the Care Center.',
+    chapters: 'Chapters 1-3 (Wrenwood Hotel, Rhodes Hill)',
     enemies: [
-      'Wrenwood Zombie',
-      'Zombie Doctor',
-      'Zombie Patient',
-      'Zombie Staff Member',
-      'Zombie Blind Patient',
-      'Zombie Cleaner',
-      'Zombie Singer',
-      'Chef Zombie (optional boss)',
+      'Wrenwood Zombie', 'Zombie Doctor', 'Zombie Patient', 'Zombie Staff Member',
+      'Zombie Blind Patient', 'Zombie Cleaner', 'Zombie Singer', 'The Girl (stalking encounters)',
     ],
   },
   {
-    name: 'Mutated Creatures',
-    note: 'Area bosses and recurring threats. Boss encounters have dedicated guides.',
+    chapters: 'Chapters 4-5 (Basement, Helipad & Water Treatment Plant)',
     enemies: [
-      'The Girl (Shadow Ghost) — boss guide available',
-      'Blister Head',
-      'Blister Borne — boss guide available',
-      'Chunk — boss guide available',
-      'Small Spider',
-      'Titan Spinner — boss guide available',
-    ],
-    links: [
-      { href: '/bosses/shadow-ghost', label: 'The Girl guide' },
-      { href: '/bosses/blister-borne', label: 'Blister Borne guide' },
-      { href: '/bosses/chunk', label: 'Chunk guide' },
-      { href: '/bosses/titan-spinner', label: 'Titan Spinner guide' },
+      'The Girl (final Water Treatment Plant encounter)', 'Blister Head', 'Blister Borne', 'Chunk',
+      'Chef Zombie (optional)', 'Emily (Transformed) — scripted story beat',
     ],
   },
   {
-    name: 'Raccoon City Threats',
-    note: 'Leon\'s campaign through the ruins of Raccoon City.',
+    chapters: 'Chapters 6-7 (East Raccoon City, RPD & Orphanage)',
     enemies: [
-      'Raccoon City Zombie',
-      'Raccoon City BSAA Zombie',
-      'Raccoon City Chainsaw Zombie',
-      'Garmr',
-      'R.P.D. Zombie',
-      'The Children',
-      'Licker β2',
+      'Raccoon City Zombie', 'Raccoon City BSAA Zombie', 'Raccoon City Chainsaw Zombie',
+      'Garmr', 'Small Spider', 'Titan Spinner', 'R.P.D. Zombie', 'The Children', 'Licker β2',
     ],
   },
   {
-    name: 'ARK Bioweapons',
-    note: 'The final facility\'s security and specimens.',
+    chapters: 'Chapter 8 (ARK & Ending)',
     enemies: [
-      'ARK Zombie',
-      'Elite Guard',
-      'Plant 43',
-      'Tyrant T-501 (pursuit)',
-      'Super Tyrant T-501',
-      'The Commander',
+      'ARK Zombie', 'Elite Guard', 'Plant 43', 'Tyrant T-501 (pursuit)',
+      'Super Tyrant T-501', 'The Commander',
     ],
   },
 ];
 
 const keywords = [
   'resident evil requiem enemies',
-  'resident evil requiem enemy list',
-  'resident evil requiem all enemies',
+  'requiem enemies',
+  're9 enemy types',
+  'requiem enemy guide',
 ];
 
 const breadcrumbSchema = {
@@ -99,39 +71,154 @@ const breadcrumbSchema = {
         Resident Evil Requiem Enemies
       </h1>
       <p class="text-lg text-horror-text-secondary leading-relaxed">
-        Every hostile you will encounter, grouped by area. Individual threat profiles (weaknesses, tactics) are being added only where we can verify them — the roster itself is confirmed against the complete post-release enemy list.
+        Every enemy type in the game, in the order you meet them, with one reliable counter for each. This page is the roster and quick-answer layer; the fights that need a full strategy have their own boss guides, linked below.
       </p>
     </header>
 
-    <div class="space-y-8 mb-12">
-      {groups.map((group) => (
-        <section class="rounded-xl border border-horror-border bg-horror-surface p-5 sm:p-6">
-          <h2 class="text-xl sm:text-2xl font-bold text-horror-text mb-1 flex items-center gap-2">
-            <Icon name="lucide:bug" class="w-5 h-5 text-horror-red" />
-            {group.name}
-          </h2>
-          <p class="text-sm text-horror-text-muted mb-4">{group.note}</p>
-          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {group.enemies.map((enemy) => (
-              <li class="flex items-center gap-2 text-horror-text-secondary text-sm sm:text-base">
-                <span class="inline-block w-1.5 h-1.5 rounded-full bg-horror-red flex-shrink-0"></span>
-                {enemy}
-              </li>
-            ))}
-          </ul>
-          {group.links && (
-            <div class="flex flex-wrap gap-2 mt-4">
-              {group.links.map((l) => (
-                <a href={l.href} class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-horror-border text-xs sm:text-sm text-horror-text-secondary hover:border-horror-red/60 hover:text-horror-text transition-colors">
-                  <Icon name="lucide:skull" class="w-3.5 h-3.5 text-horror-red" />
-                  {l.label}
-                </a>
+    <section class="mb-12" id="overview">
+      <h2 class="text-2xl sm:text-3xl font-bold text-horror-text mb-4 flex items-center gap-2">
+        <Icon name="lucide:list-ordered" class="w-6 h-6 text-horror-red" />
+        1. Enemy Overview by Chapter
+      </h2>
+      <p class="text-horror-text-secondary mb-6">
+        The enemy roster follows the story's locations. Use this table to know what is coming in each chapter, then jump to the relevant section below for the counter.
+      </p>
+      <div class="space-y-6">
+        {chapterOverview.map((row) => (
+          <div class="rounded-xl border border-horror-border bg-horror-surface p-5">
+            <h3 class="text-lg font-bold text-horror-text mb-3">{row.chapters}</h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {row.enemies.map((enemy) => (
+                <li class="flex items-center gap-2 text-horror-text-secondary text-sm sm:text-base">
+                  <span class="inline-block w-1.5 h-1.5 rounded-full bg-horror-red flex-shrink-0"></span>
+                  {enemy}
+                </li>
               ))}
-            </div>
-          )}
-        </section>
-      ))}
-    </div>
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-12" id="the-girl">
+      <h2 class="text-2xl sm:text-3xl font-bold text-horror-text mb-4 flex items-center gap-2">
+        <Icon name="lucide:ghost" class="w-6 h-6 text-horror-red" />
+        2. The Girl: How to Hide
+      </h2>
+      <p class="text-horror-text-secondary mb-3">
+        <strong class="text-horror-text">Appears:</strong> Chapters 1-3 as stalking encounters in the dark corridors of Rhodes Hill Care Center; her main battle is at the Water Treatment Plant in Chapter 5. The in-game name is <em>The Girl</em>; "Shadow Ghost" is a community alias.
+      </p>
+      <p class="text-horror-text-secondary mb-3">
+        <strong class="text-horror-text">The counter:</strong> she cannot be killed with ordinary weapons — light is your defense. Keep your flashlight aimed at her, walk instead of sprinting (she is drawn to sound), and move toward the nearest overhead lamp or flare to create a safe zone. During the Water Treatment Plant fight, shoot only in the short stagger windows light creates.
+      </p>
+      <a href="/bosses/shadow-ghost" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-horror-border text-xs sm:text-sm text-horror-text-secondary hover:border-horror-red/60 hover:text-horror-text transition-colors">
+        <Icon name="lucide:skull" class="w-3.5 h-3.5 text-horror-red" />
+        Full The Girl boss guide
+      </a>
+    </section>
+
+    <section class="mb-12" id="common-infected">
+      <h2 class="text-2xl sm:text-3xl font-bold text-horror-text mb-4 flex items-center gap-2">
+        <Icon name="lucide:bug" class="w-6 h-6 text-horror-red" />
+        3. Common Infected: Spacing and Headshots
+      </h2>
+      <p class="text-horror-text-secondary mb-3">
+        <strong class="text-horror-text">Appear:</strong> every chapter — Wrenwood Zombies and Care Center staff/patients (Chapters 1-3), Raccoon City and R.P.D. zombies (Chapters 6-7), ARK Zombies (Chapter 8). Special variants: Zombie Blind Patient (hunts by sound), Zombie Singer (her singing draws others), Chainsaw Zombie and Licker β2 (Raccoon City, much faster and tougher).
+      </p>
+      <p class="text-horror-text-secondary mb-3">
+        <strong class="text-horror-text">The counter:</strong> never let them cluster. Backpedal through doorways so they funnel one at a time, and put a headshot into each as it enters — one well-placed handgun round staggers a normal zombie for a melee finish. Save heavier ammo for the Chainsaw Zombie and Licker β2, which do not fold to one shot.
+      </p>
+    </section>
+
+    <section class="mb-12" id="emily-transformed">
+      <h2 class="text-2xl sm:text-3xl font-bold text-horror-text mb-4 flex items-center gap-2">
+        <Icon name="lucide:heart-crack" class="w-6 h-6 text-horror-red" />
+        4. Emily (Transformed): What Changes
+      </h2>
+      <p class="text-horror-text-secondary mb-3">
+        <strong class="text-horror-text">Appears:</strong> Chapter 5, at the Water Treatment Plant immediately after the helicopter crash. This is a scripted story beat — it is not caused by your earlier choices, and Leon resolves it non-fatally.
+      </p>
+      <p class="text-horror-text-secondary mb-3">
+        <strong class="text-horror-text">What changes:</strong> Emily's mutated form is fast and hits hard — nothing like the common infected. Her head and glowing chest core are the weak points; body shots waste ammo.
+      </p>
+      <p class="text-horror-text-secondary mb-3">
+        <strong class="text-horror-text">The counter:</strong> prioritize survival over damage. Keep healing items ready, focus fire on the head and exposed core when you do shoot, and do not burn your best ammunition here — the encounter ends as a scripted beat regardless.
+      </p>
+      <a href="/bosses/emily-transformed" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-horror-border text-xs sm:text-sm text-horror-text-secondary hover:border-horror-red/60 hover:text-horror-text transition-colors">
+        <Icon name="lucide:skull" class="w-3.5 h-3.5 text-horror-red" />
+        Full Emily (Transformed) guide
+      </a>
+    </section>
+
+    <section class="mb-12" id="titan-spinner">
+      <h2 class="text-2xl sm:text-3xl font-bold text-horror-text mb-4 flex items-center gap-2">
+        <Icon name="lucide:skull" class="w-6 h-6 text-horror-red" />
+        5. Titan Spinner: Attribution
+      </h2>
+      <p class="text-horror-text-secondary mb-3">
+        <strong class="text-horror-text">Appears:</strong> Chapter 6, in a ruined building in East Raccoon City during Leon's campaign. The Small Spiders in the same area are its offspring — a preview of the real fight.
+      </p>
+      <p class="text-horror-text-secondary mb-3">
+        <strong class="text-horror-text">The counter:</strong> its armored carapace shrugs off handgun fire. Circle the arena constantly and unload on the orange cluster on its abdomen whenever it rears up.
+      </p>
+      <p class="text-horror-text-secondary mb-3">
+        This is a full multi-phase boss fight — the complete strategy lives on its own page:
+      </p>
+      <a href="/bosses/titan-spinner" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-horror-border text-xs sm:text-sm text-horror-text-secondary hover:border-horror-red/60 hover:text-horror-text transition-colors">
+        <Icon name="lucide:skull" class="w-3.5 h-3.5 text-horror-red" />
+        Titan Spinner boss guide
+      </a>
+    </section>
+
+    <section class="mb-12" id="resources">
+      <h2 class="text-2xl sm:text-3xl font-bold text-horror-text mb-4 flex items-center gap-2">
+        <Icon name="lucide:backpack" class="w-6 h-6 text-horror-red" />
+        6. Resource Rules: Ammo, Herbs, Fleeing
+      </h2>
+      <ul class="space-y-3 text-horror-text-secondary">
+        <li class="flex gap-3">
+          <Icon name="lucide:crosshair" class="w-5 h-5 text-horror-red flex-shrink-0 mt-0.5" />
+          <span><strong class="text-horror-text">Handgun ammo is for common infected.</strong> It is the most common drop, so spend it freely on standard enemies and weak-point staggers — and keep the magnum and shotgun shells for bosses like the Titan Spinner. See the <a href="/items/handgun-ammo" class="underline decoration-horror-red/50 hover:text-horror-text">Handgun Ammo</a> page.</span>
+        </li>
+        <li class="flex gap-3">
+          <Icon name="lucide:leaf" class="w-5 h-5 text-horror-red flex-shrink-0 mt-0.5" />
+          <span><strong class="text-horror-text">Do not heal through chip damage.</strong> A <a href="/items/green-herb" class="underline decoration-horror-red/50 hover:text-horror-text">Green Herb</a> restores a small amount; save herbs for after real hits, and combine Green with Red before boss encounters for the stronger mixture.</span>
+        </li>
+        <li class="flex gap-3">
+          <Icon name="lucide:footprints" class="w-5 h-5 text-horror-red flex-shrink-0 mt-0.5" />
+          <span><strong class="text-horror-text">Running is a valid answer.</strong> The Girl cannot be killed, Emily's fight is scripted, and most common infected are slower than you. If a room is not on your critical path, spending distance is cheaper than spending ammo.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="mb-12" id="faq">
+      <h2 class="text-2xl sm:text-3xl font-bold text-horror-text mb-4 flex items-center gap-2">
+        <Icon name="lucide:circle-help" class="w-6 h-6 text-horror-red" />
+        7. FAQ
+      </h2>
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-bold text-horror-text mb-1">What is the first enemy in Resident Evil Requiem?</h3>
+          <p class="text-horror-text-secondary">Wrenwood Zombies in Chapter 1, at the hotel. The Girl's stalking encounters begin shortly after, inside the Rhodes Hill Care Center.</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-horror-text mb-1">Can you kill The Girl?</h3>
+          <p class="text-horror-text-secondary">No — she is repelled, not killed. Light is the only defense; see the <a href="/bosses/shadow-ghost" class="underline decoration-horror-red/50 hover:text-horror-text">The Girl boss guide</a> for the full loop.</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-horror-text mb-1">What is the difference between the Small Spiders and the Titan Spinner?</h3>
+          <p class="text-horror-text-secondary">Small Spiders are a regular enemy type in East Raccoon City; the Titan Spinner is the giant spider boss of that area. Both die to hits on exposed flesh, but only the <a href="/bosses/titan-spinner" class="underline decoration-horror-red/50 hover:text-horror-text">Titan Spinner</a> has an armored carapace and multiple phases.</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-horror-text mb-1">Is the Emily fight avoidable?</h3>
+          <p class="text-horror-text-secondary">No. Her mutation after the helicopter crash is a fixed story beat; see the <a href="/bosses/emily-transformed" class="underline decoration-horror-red/50 hover:text-horror-text">Emily (Transformed) guide</a>.</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-horror-text mb-1">Where do the other bosses fit in?</h3>
+          <p class="text-horror-text-secondary">Chunk and the Blister Borne appear around Chapters 2-4 at the Care Center — see the <a href="/bosses/chunk" class="underline decoration-horror-red/50 hover:text-horror-text">Chunk guide</a> and <a href="/bosses/blister-borne" class="underline decoration-horror-red/50 hover:text-horror-text">Blister Borne guide</a>. For where everything sits in the story, follow the <a href="/walkthrough" class="underline decoration-horror-red/50 hover:text-horror-text">chapter walkthrough</a>.</p>
+        </div>
+      </div>
+    </section>
 
     <VerificationBlock status="corroborated" lastChecked="September 2026" />
   </div>
