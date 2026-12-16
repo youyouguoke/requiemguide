@@ -4,30 +4,37 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import VerificationBlock from '../../components/VerificationBlock.astro';
 import { Icon } from 'astro-icon/components';
 
-const title = 'Resident Evil Requiem Walkthrough - Chapter Overview | Requiem Guide';
-const description = 'Resident Evil Requiem chapter overview: story structure from Wrenwood Hotel to the ARK, with links to verified puzzle solutions and boss guides for each stretch of the game.';
+const title = 'Resident Evil Requiem Walkthrough - All 8 Chapters | Requiem Guide';
+const description = 'Resident Evil Requiem walkthrough: an 8-chapter route from the Wrenwood Hotel to the ARK ending, with each chapter\'s goals and key items, plus direct links to verified puzzle solutions and boss guides.';
 
 // Chapter structure per Rock Paper Shotgun's walkthrough (post-release).
 // Note: RE Requiem has no in-game chapter select; chapter numbers are a guide convention.
 const chapters = [
   {
     num: 1,
-    name: 'Wrenwood Hotel & Elbridge',
+    name: 'Wrenwood Hotel',
     area: 'Opening — Grace Ashcroft',
     detail: 'The investigation begins at the Wrenwood Hotel before the trail leads to Rhodes Hill.',
+    goals: ['Search the Wrenwood Hotel and find out what happened to Grace\'s mother, Alyssa', 'Recover the case files that point toward the Rhodes Hill Care Center'],
+    items: ['East Wing Key (reception desk — unlocks the main corridor)', 'Green Herbs and Handgun Ammo from lockers and drawers'],
+    links: [{ href: '/items/east-wing-key', label: 'East Wing Key' }],
   },
   {
     num: 2,
-    name: 'Rhodes Hill Care Center — First Exploration',
+    name: 'Rhodes Hill — First Exploration',
     area: 'The Girl encounters',
     detail: 'First exploration of the Care Center. The Girl (Shadow Ghost) stalks these corridors.',
+    goals: ['Get your bearings in the East and West Wings', 'Pick up the Level 1 ID Wristband near the Lead Researcher\'s Office', 'Learn The Girl\'s rule: she is drawn to sound and repelled by light'],
+    items: ['ID Wristband (Level 1)', 'S&S M232 handgun (Bar & Lounge, West Wing)'],
     boss: { slug: 'shadow-ghost', label: 'The Girl (Shadow Ghost)' },
   },
   {
     num: 3,
-    name: 'Rhodes Hill — The Quartz Pieces',
+    name: 'Three Quartz & the Central Hall Mechanism',
     area: 'Care Center East & West Wings',
     detail: 'Find the Moon, Sun, and Star Quartz puzzle boxes and open the Central Hall mechanism.',
+    goals: ['Solve the three Quartz puzzle boxes', 'Get the Level 2 wristband from the Examination Room corpse, then Level 3 from the Security Manager', 'Free Emily — she reads the Braille code on the Star Quartz Box', 'Insert all three Quartz into the Central Hall mechanism'],
+    items: ['Moon Quartz (Chairman\'s Office, West Wing 2F)', 'Sun Quartz + Leatherbound Notebook (Lead Researcher\'s Office, East Wing 2F)', 'Star Quartz (Security Manager\'s Office, Isolation Ward)', 'ID Wristbands (Level 2 and Level 3)'],
     links: [
       { href: '/puzzles/moon-quartz-box', label: 'Moon Quartz Box' },
       { href: '/puzzles/sun-quartz-box', label: 'Sun Quartz Box' },
@@ -39,42 +46,57 @@ const chapters = [
   },
   {
     num: 4,
-    name: 'Rhodes Hill — Basement',
+    name: 'Basement & Rescuing Emily',
     area: 'Emily rescue sequence',
     detail: 'The route continues below the Care Center, including the sequence where Emily is rescued.',
+    goals: ['Descend into the Care Center Basement', 'Complete the Emily rescue sequence — she hands over the Star Quartz afterwards', 'Open the Basement safe while you are down there'],
+    items: ['Basement safe loot (Raccoon Roundup Map + Handgun Ammo)', 'Handgun Ammo and Green/Red Herbs'],
+    links: [{ href: '/puzzles/safe-codes', label: 'All Safe Codes' }],
   },
   {
     num: 5,
-    name: 'Rhodes Hill — Helipad & Water Treatment Plant',
+    name: 'Helipad & Water Treatment Plant',
     area: 'Grace',
     detail: 'The helicopter escape goes wrong; the Water Treatment Plant holds the last stretch of the Care Center.',
+    goals: ['Reach the helipad for the escape attempt', 'Survive the crash and the Water Treatment Plant', 'Repel The Girl with light, then survive Emily\'s mutation'],
+    items: ['Flashlight with full battery', 'Flares for safe zones', 'Green Herbs for recovery'],
     boss: { slug: 'emily-transformed', label: 'Emily (Transformed)' },
+    extraBosses: [{ slug: 'shadow-ghost', label: 'The Girl (Shadow Ghost) — Water Treatment Plant fight' }],
   },
   {
     num: 6,
-    name: 'East Raccoon City',
+    name: 'Leon in East Raccoon City',
     area: 'Leon S. Kennedy',
     detail: 'Leon\'s campaign through the ruined city, including the giant spider boss.',
+    goals: ['Fight through East Raccoon City to the Raccoon City Center', 'Defeat the Titan Spinner in the ruined building'],
+    items: ['High-damage ammo (magnum rounds / shotgun shells)', 'Antidote or poison-resistant item for the Titan Spinner fight'],
     boss: { slug: 'titan-spinner', label: 'Titan Spinner' },
   },
   {
     num: 7,
-    name: 'Raccoon City Center',
-    area: 'RPD & Orphanage',
+    name: 'RPD & Orphanage',
+    area: 'Raccoon City Center',
     detail: 'The RPD and Orphanage sections, including Tyrant T-501 pursuit encounters.',
+    goals: ['Explore the RPD, including the S.T.A.R.S. Office', 'Work through the Orphanage', 'Survive the Tyrant T-501 pursuit'],
+    items: ['RPD Briefcase code clue (S.T.A.R.S. Office note and Library book)', 'Handgun Ammo and healing items from desks and lockers'],
   },
   {
     num: 8,
-    name: 'The ARK',
+    name: 'ARK & Ending',
     area: 'Finale',
     detail: 'Archives, Bioweapon Repository, and the final confrontation. Your last choice decides the ending.',
+    goals: ['Enter the ARK and search the Archives and Bioweapon Repository', 'Open the two ARK safes (Sterilization Chamber and Monitor Control Room)', 'Make the final choice about Elpis — it decides the ending'],
+    items: ['ARK safe loot (Molotov, Med Injectors, ammo)', 'Severed Hand (key item for the post-game Final Puzzle)'],
+    links: [{ href: '/puzzles/safe-codes', label: 'All Safe Codes' }],
     link: { href: '/story/endings', label: 'Endings explained (spoilers)' },
   },
 ];
 
 const keywords = [
   'resident evil requiem walkthrough',
-  'resident evil requiem chapter guide',
+  'requiem walkthrough',
+  're9 walkthrough',
+  'resident evil requiem chapter walkthrough',
   'resident evil requiem all chapters',
   'resident evil requiem story order',
 ];
@@ -87,6 +109,35 @@ const breadcrumbSchema = {
     { '@type': 'ListItem', position: 2, name: 'Walkthrough', item: 'https://requiemguide.com/walkthrough' },
   ],
 };
+
+const faqs = [
+  {
+    q: 'How many chapters are in Resident Evil Requiem?',
+    a: 'Requiem has no in-game chapter select. The community walkthrough convention splits the story into 8 chapters, from the Wrenwood Hotel to the ARK ending, as listed on this page.',
+  },
+  {
+    q: 'Is this walkthrough different for Grace and Leon?',
+    a: 'Most of the early chapters follow Grace at Rhodes Hill. Leon takes over in Chapter 6 in East Raccoon City, and the final chapters mix both characters\' routes before the ARK.',
+  },
+  {
+    q: 'Where do I find the puzzle solutions?',
+    a: 'Each chapter card above links directly to the verified puzzle answer pages — the three Quartz boxes, the Central Hall mechanism, the Blood Analyzer, and every safe code.',
+  },
+  {
+    q: 'Can I miss key items?',
+    a: 'The story-critical items (Quartz pieces, wristbands) cannot be missed. Optional loot like the Antique Coins from safes and charms can be missed, so open safes as you find them.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
 <MainLayout
@@ -94,7 +145,7 @@ const breadcrumbSchema = {
   description={description}
   keywords={keywords}
   currentPath="/walkthrough"
-  extraSchema={[breadcrumbSchema]}
+  extraSchema={[breadcrumbSchema, faqSchema]}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <Breadcrumb items={[{ label: 'Walkthrough', href: '/walkthrough' }]} />
@@ -104,13 +155,27 @@ const breadcrumbSchema = {
         Resident Evil Requiem Walkthrough
       </h1>
       <p class="text-lg text-horror-text-secondary leading-relaxed">
-        Story overview from the Wrenwood Hotel to the ARK finale, with direct links to the verified puzzle solutions and boss guides for each stretch. Use this page to orient yourself, then jump straight to the problem you are stuck on.
+        This complete Requiem walkthrough covers all 8 chapters in order, from the Wrenwood Hotel to the ARK finale. Each chapter lists its goals and key items, with direct links to the verified puzzle solutions and boss guides for that stretch. Use this page to orient yourself, then jump straight to the problem you are stuck on.
       </p>
     </header>
 
     <div class="rounded-xl border border-horror-border bg-horror-surface p-4 sm:p-5 mb-10 text-sm text-horror-text-secondary leading-relaxed">
       <strong class="text-horror-text">Note on chapters:</strong> Resident Evil Requiem has no in-game chapter select, so chapter numbers are a guide convention. The structure below follows the widely used post-release walkthrough convention.
     </div>
+
+    <nav class="rounded-xl border border-horror-border bg-horror-surface p-4 sm:p-5 mb-10" aria-label="Chapter quick navigation">
+      <h2 class="text-sm font-bold uppercase tracking-wide text-horror-text-muted mb-3">Jump to a chapter</h2>
+      <ol class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+        {chapters.map((ch) => (
+          <li>
+            <a href={`#ch-${ch.num}`} class="flex items-center gap-2 text-horror-text-secondary hover:text-horror-red transition-colors">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-horror-red/10 border border-horror-red/40 text-horror-red font-black flex items-center justify-center text-xs">{ch.num}</span>
+              {ch.name}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
 
     <ol class="relative border-l border-horror-border ml-3 sm:ml-4 space-y-8 mb-12">
       {chapters.map((ch) => (
@@ -123,12 +188,33 @@ const breadcrumbSchema = {
           </h2>
           <p class="text-sm text-horror-text-muted mb-2">{ch.area}</p>
           <p class="text-horror-text-secondary leading-relaxed mb-3">{ch.detail}</p>
+
+          <h3 class="text-sm font-bold uppercase tracking-wide text-horror-text-muted mb-1.5">Goals</h3>
+          <ul class="list-disc pl-5 space-y-1 text-sm text-horror-text-secondary mb-3">
+            {ch.goals.map((g) => (
+              <li>{g}</li>
+            ))}
+          </ul>
+
+          <h3 class="text-sm font-bold uppercase tracking-wide text-horror-text-muted mb-1.5">Key items</h3>
+          <ul class="list-disc pl-5 space-y-1 text-sm text-horror-text-secondary mb-3">
+            {ch.items.map((it) => (
+              <li>{it}</li>
+            ))}
+          </ul>
+
           {ch.boss && (
-            <a href={`/bosses/${ch.boss.slug}`} class="inline-flex items-center gap-1.5 text-sm font-semibold text-horror-red hover:underline mb-2">
+            <a href={`/bosses/${ch.boss.slug}`} class="inline-flex items-center gap-1.5 text-sm font-semibold text-horror-red hover:underline mb-2 mr-4">
               <Icon name="lucide:skull" class="w-4 h-4" />
               Boss: {ch.boss.label}
             </a>
           )}
+          {ch.extraBosses && ch.extraBosses.map((b) => (
+            <a href={`/bosses/${b.slug}`} class="inline-flex items-center gap-1.5 text-sm font-semibold text-horror-red hover:underline mb-2 mr-4">
+              <Icon name="lucide:skull" class="w-4 h-4" />
+              {b.label}
+            </a>
+          ))}
           {ch.links && (
             <div class="flex flex-wrap gap-2 mt-1">
               {ch.links.map((l) => (
@@ -148,6 +234,18 @@ const breadcrumbSchema = {
         </li>
       ))}
     </ol>
+
+    <section class="mb-12" aria-label="Walkthrough FAQ">
+      <h2 class="text-2xl font-bold text-horror-text mb-4">Walkthrough FAQ</h2>
+      <div class="space-y-4">
+        {faqs.map((f) => (
+          <details class="rounded-xl border border-horror-border bg-horror-surface p-4">
+            <summary class="font-semibold text-horror-text cursor-pointer">{f.q}</summary>
+            <p class="mt-2 text-sm text-horror-text-secondary leading-relaxed">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
 
     <VerificationBlock status="corroborated" lastChecked="September 2026" />
   </div>
