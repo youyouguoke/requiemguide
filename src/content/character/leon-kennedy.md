@@ -4,7 +4,7 @@ fullName: "Leon S. Kennedy"
 aliases:
   - "Leon Kennedy"
   - "Leon"
-description: "Leon S. Kennedy is a DSO agent and co-protagonist of Resident Evil Requiem. His third-person action campaign makes up roughly half the game, and his fate depends on the final Elpis choice."
+description: "Leon S. Kennedy is a DSO agent and co-protagonist of Resident Evil Requiem. His third-person action campaign makes up roughly half of the game, and his fate depends on the final Elpis choice."
 image: "/images/requiem_survival_guide_grace_ashcroft_profile_019.jpg"
 role: "Co-protagonist"
 roleType: "playable"
@@ -60,28 +60,41 @@ updated: 2026-09-21
 verification: "corroborated"
 ---
 
-Leon S. Kennedy returns as a **playable co-protagonist** of **Resident Evil Requiem**. A veteran **DSO agent** (with Sherry Birkin as his handler), he investigates the Rhodes Hill outbreak and crosses paths with Grace and Emily — his third-person action campaign makes up roughly half of the game.
+## 登场与身份
 
-## Background
+Leon S. Kennedy 回归 **Resident Evil Requiem**，作为可玩的 **双主角之一** 登场。他是资深 **DSO（Division of Security Operations）特工**，由 Sherry Birkin 担任其联络人。Leon Kennedy 的章节以第三人称动作战斗为主，与 Grace 的第一人称潜行形成鲜明对比——两人的 leon campaign 与 Grace 线加起来约各占游戏一半篇幅。
 
-Leon's sections are the action half of the game: combat, boss battles, and firepower, in contrast to Grace's first-person stealth. He hands Grace the **Requiem magnum revolver** during the Care Center story sequence.
+## 东浣熊市行动线
 
-## Key Traits
+Leon 的行动线集中在东浣熊市（East Raccoon City）一带：他调查 Rhodes Hill 疫情爆发，与 Grace 和 Emily 产生交集，并经历游戏中最重火力的战斗段落。这条 leon resident evil requiem 行动线的完整流程记录在 [resident evil requiem walkthrough](/walkthrough) 的第 6 章（东浣熊市·Leon 篇章）中，本页不重复逐段流程，只概括他的角色定位。
 
-- **Playstyle**: Third-person action combat, heavy weapons, boss fights
-- **Signature Weapons**: MSBG 500 shotgun, Requiem magnum
-- **Strengths**: Combat experience, durability, heavy weapon proficiency
+## 与 Titan Spinner 之战的衔接
 
-## Story Role
+在 Leon 的章节中，他会迎战多个主要 Boss，包括 [Chunk](/bosses/chunk)、[Blister Borne](/bosses/blister-borne) 以及 [Titan Spinner](/bosses/titan-spinner)。Titan Spinner 之战的具体打法（弱点、分阶段应对与场景炸桶利用）请直接查看 [Titan Spinner 打法页](/bosses/titan-spinner)。此外，Leon 的命运与最终 Elpis 选择直接挂钩：真结局中被 Elpis 治愈，另一结局中死于 Zeno 之手——细节见 [endings guide](/story/endings)。
 
-Leon confronts several of the game's major bosses, including [Chunk](/bosses/chunk), [Blister Borne](/bosses/blister-borne), and the [Titan Spinner](/bosses/titan-spinner). His fate hinges on the final Elpis choice: cured in the true ending, killed by Zeno in the alternate. See the [endings guide](/story/endings).
+## 可用武器与准备
 
-## Notable Equipment
+Leon 的段落偏重火力，主要武器包括：
 
-- **MSBG 500**: Pump-action shotgun found in the Care Center Attic
-- **Requiem**: 12.7x55mm magnum revolver he hands to Grace
-- **Handgun**: Standard sidearm for weaker enemies
+- **MSBG 500**：泵动式霰弹枪，在 Care Center 阁楼获得
+- **Requiem**：12.7x55mm 马格南左轮，剧情中交给 Grace
+- **Handgun**：对付普通敌人的标准手枪
 
-## Visual Guide
+进入 Boss 战前建议备足霰弹枪弹药，并以重武器为核心配置。
 
-![Leon S. Kennedy Resident Evil Requiem character guide](/images/requiem_survival_guide_grace_ashcroft_profile_019.jpg)
+## 与 Grace 线的对照
+
+| 维度 | Leon 线 | [Grace Ashcroft](/characters/grace-ashcroft) 线 |
+| --- | --- | --- |
+| 视角 | 第三人称动作 | 第一人称生存恐怖 |
+| 核心玩法 | 战斗、Boss 战、重火力 | 潜行、光线管理、解谜 |
+| 标志武器 | MSBG 500、Requiem 马格南 | B934、S&S M232 |
+
+两条线在剧情上互为补充：Leon 在 Care Center 剧情段落将 Requiem 马格南交给 Grace，二人共同推进对疫情真相的调查。
+
+## FAQ
+
+- **Leon Kennedy 是否可玩？** 是——Leon S. Kennedy 是双主角之一，约占游戏一半的可玩篇幅，全部为第三人称动作段落。
+- **Leon 线在哪一章？** 按本站流程划分，Leon 的东浣熊市篇章对应 [walkthrough](/walkthrough) 第 6 章。
+- **Leon 会死吗？** 仅在另一结局中——Elpis 被摧毁时 Leon 死于 Zeno 之手；真结局中他被治愈。
+- **Leon 打哪些 Boss？** Chunk、Blister Borne、[Titan Spinner](/bosses/titan-spinner) 以及最终变异的 Victor Gideon 等。
