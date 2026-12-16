@@ -3,68 +3,60 @@ import MainLayout from '../layouts/MainLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { Icon } from 'astro-icon/components';
 
-const title = 'Resident Evil Requiem Database Hub | Characters, Weapons, Items, Enemies, Bosses & Story';
-const description = 'Explore the complete Resident Evil Requiem database hub. Browse characters, weapons, items, enemies, bosses, puzzles, and story lore with structured guides, schemas, and FAQ answers.';
+const title = 'Resident Evil Requiem Database: Weapons, Items, Enemies, Characters & Locations';
+const description =
+  'The Resident Evil Requiem database: every weapon, key item, enemy, character and location entry on the site, with direct links to each guide. A verified requiem database, items list and weapons list in one place.';
 const keywords = [
   'resident evil requiem database',
+  'requiem database',
+  're9 items list',
+  'requiem weapons list',
   'resident evil requiem wiki',
-  'resident evil requiem characters database',
-  'resident evil requiem weapons database',
   'resident evil requiem items database',
+  'resident evil requiem weapons database',
   'resident evil requiem enemies database',
-  'resident evil requiem bosses',
-  'resident evil requiem lore',
 ];
 
-const databases = [
-  {
-    title: 'Characters Database',
-    description: 'Grace, Leon, Emily and all roles, relationships, and timelines.',
-    href: '/characters',
-    icon: 'lucide:users',
-  },
-  {
-    title: 'Weapons Database',
-    description: 'All weapons, stats, ammo, locations, upgrades, and best weapon tier lists.',
-    href: '/weapons',
-    icon: 'lucide:target',
-  },
-  {
-    title: 'Items Database',
-    description: 'Key items, healing items, resources, collectibles, and locations.',
-    href: '/items',
-    icon: 'lucide:package',
-  },
-  {
-    title: 'Enemies Database',
-    description: 'Common enemies, mini-bosses, weaknesses, and strategies.',
-    href: '/enemies',
-    icon: 'lucide:skull',
-  },
-  {
-    title: 'Boss Guides',
-    description: 'Every boss, weaknesses, best weapons, and ranking.',
-    href: '/bosses',
-    icon: 'lucide:shield',
-  },
-  {
-    title: 'Puzzle Guides',
-    description: 'Moon Quartz, Braille notes, and all puzzle solutions.',
-    href: '/puzzles',
-    icon: 'lucide:puzzle',
-  },
-  {
-    title: 'Story & Lore',
-    description: 'Story explained, timeline, endings, and lore wiki.',
-    href: '/story',
-    icon: 'lucide:book-open',
-  },
-  {
-    title: 'Walkthrough',
-    description: 'Chapter-by-chapter guide through the entire game.',
-    href: '/walkthrough',
-    icon: 'lucide:map',
-  },
+// Real entries from src/content collections — do not add entries that don't exist there.
+const weapons = [
+  { slug: 'b934', name: 'B934', detail: 'Handgun — Grace\'s starting pistol, Care Center West Wing 1F' },
+  { slug: 's-and-s-m232', name: 'S&S M232', detail: 'Handgun — Grace\'s best pistol, Bar & Lounge counter, West Wing 2F' },
+  { slug: 'requiem', name: 'Requiem', detail: 'Magnum revolver — Leon\'s 12.7x55mm, handed to Grace in the Care Center' },
+  { slug: 'msbg-500', name: 'MSBG 500', detail: 'Shotgun — Leon\'s pump-action, found in the Care Center Attic' },
+  { slug: 'kotetsu', name: 'Kotetsu', detail: 'Melee knife — unbreakable post-game unlock' },
+];
+
+const items = [
+  { slug: 'east-wing-key', name: 'East Wing Key', detail: 'Key item — reception desk, Chapter 1; unlocks the main corridor' },
+  { slug: 'moon-quartz', name: 'Moon Quartz', detail: 'Key item — Chapter 3 Quartz Path; used in the Moon Quartz Box puzzle' },
+  { slug: 'green-herb', name: 'Green Herb', detail: 'Consumable — standard healing item found across the facility' },
+  { slug: 'red-herb', name: 'Red Herb', detail: 'Consumable — combine with a Green Herb for a full heal' },
+  { slug: 'handgun-ammo', name: 'Handgun Ammo', detail: 'Resource — common 9mm ammo for the B934 and S&S M232' },
+];
+
+const enemies = [
+  { slug: 'shadow-ghost', name: 'The Girl (Shadow Ghost)', detail: 'Grace\'s stalker — weak to light; main fight at the Water Treatment Plant' },
+  { slug: 'chunk', name: 'Chunk', detail: 'Fought twice — optional for Grace (East Wing), mandatory for Leon (Attic)' },
+  { slug: 'blister-borne', name: 'Blister Borne', detail: 'Leon\'s Chapter 2 fight — pop the orange cysts on its body' },
+  { slug: 'emily-transformed', name: 'Emily (Transformed)', detail: 'Scripted Water Treatment Plant encounter after the helicopter crash' },
+  { slug: 'titan-spinner', name: 'Titan Spinner', detail: 'Giant spider boss — East Raccoon City, Leon\'s Chapter 6' },
+];
+
+const characters = [
+  { slug: 'grace-ashcroft', name: 'Grace Ashcroft', detail: 'Protagonist — FBI analyst, first-person stealth campaign' },
+  { slug: 'leon-kennedy', name: 'Leon S. Kennedy', detail: 'Co-protagonist — DSO agent, third-person action campaign' },
+  { slug: 'emily', name: 'Emily', detail: 'Blind girl from the isolation ward; reads the Braille puzzle codes' },
+];
+
+// No location collection exists — link each named area to the real page that covers it.
+const locations = [
+  { href: '/walkthrough', name: 'Wrenwood Hotel & Rhodes Hill Care Center', detail: 'Chapters 1–5: East Wing, West Wing, Isolation Ward, Basement' },
+  { href: '/puzzles/moon-quartz-box', name: 'Chairman\'s Office, West Wing 2F', detail: 'Moon Quartz Puzzle Box location' },
+  { href: '/puzzles/star-quartz-box', name: 'Security Manager\'s Office', detail: 'Star Quartz Puzzle Box and the Level 3 ID Wristband' },
+  { href: '/characters/leon-kennedy', name: 'East Raccoon City', detail: 'Leon\'s Chapter 6 — home of the Titan Spinner fight' },
+  { href: '/bosses/titan-spinner', name: 'Ruined building, East Raccoon City', detail: 'Titan Spinner arena' },
+  { href: '/walkthrough', name: 'RPD & Orphanage (Raccoon City Center)', detail: 'Chapter 7 of the route' },
+  { href: '/walkthrough', name: 'The ARK', detail: 'Chapter 8 — Archives, Bioweapon Repository, final boss' },
 ];
 
 const breadcrumbSchema = {
@@ -76,16 +68,23 @@ const breadcrumbSchema = {
   ],
 };
 
+const allEntries = [
+  ...weapons.map((w) => ({ name: w.name, url: `https://requiemguide.com/weapons/${w.slug}` })),
+  ...items.map((i) => ({ name: i.name, url: `https://requiemguide.com/items/${i.slug}` })),
+  ...enemies.map((e) => ({ name: e.name, url: `https://requiemguide.com/bosses/${e.slug}` })),
+  ...characters.map((c) => ({ name: c.name, url: `https://requiemguide.com/characters/${c.slug}` })),
+];
+
 const itemListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'Resident Evil Requiem Database Hub',
-  numberOfItems: databases.length,
-  itemListElement: databases.map((db, index) => ({
+  name: 'Resident Evil Requiem Database',
+  numberOfItems: allEntries.length,
+  itemListElement: allEntries.map((entry, index) => ({
     '@type': 'ListItem',
     position: index + 1,
-    name: db.title,
-    url: `https://requiemguide.com${db.href}`,
+    name: entry.name,
+    url: entry.url,
   })),
 };
 
@@ -95,18 +94,18 @@ const faqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'What is the Resident Evil Requiem database?',
+      name: 'What is in the Resident Evil Requiem database?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The Resident Evil Requiem database is a structured collection of guides covering characters, weapons, items, enemies, bosses, puzzles, story, and walkthrough content.',
+        text: 'The database lists every verified entry on the site: weapons such as the B934, S&S M232, Requiem and MSBG 500, key items such as the East Wing Key and Moon Quartz, bosses and enemies, and the main characters, each with a link to its full guide.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Who are the main characters in Resident Evil Requiem?',
+      name: 'What weapons are in Resident Evil Requiem?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The main characters are Grace Ashcroft, Leon S. Kennedy, and Emily. The antagonist is Victor Gideon.',
+        text: 'The weapons list covers the B934 and S&S M232 handguns for Grace, the MSBG 500 shotgun and Requiem magnum revolver, and the unbreakable Kotetsu melee knife unlocked post-game.',
       },
     },
   ],
@@ -124,34 +123,167 @@ const faqSchema = {
     <Breadcrumb items={[{ label: 'Database', href: '/database' }]} />
 
     <header class="mb-12">
-      <p class="text-horror-red font-semibold tracking-widest uppercase text-sm mb-4">Database Hub</p>
-      <h1 class="text-4xl sm:text-5xl font-extrabold text-horror-text mb-4">Resident Evil Requiem Database Hub</h1>
+      <p class="text-horror-red font-semibold tracking-widest uppercase text-sm mb-4">Database</p>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-horror-text mb-4">Resident Evil Requiem Database</h1>
       <p class="text-xl text-horror-text-secondary max-w-2xl">
-        Browse the complete Resident Evil Requiem knowledge graph. Characters, weapons, items, enemies, bosses, puzzles, story, and walkthroughs — all in one place.
+        Every verified entry on the site — weapons, items, enemies, characters and locations — with a direct link to its full guide.
       </p>
     </header>
 
-    <section class="mb-12">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {databases.map((db) => (
+    <section class="mb-12" aria-labelledby="what-the-database-covers">
+      <h2 id="what-the-database-covers" class="text-2xl font-bold text-horror-text mb-4">What the Database Covers</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-4">
+        This database is the index of everything documented on the site. Each entry below is a real page: weapon guides with locations and
+        upgrades, item pages with pickup spots and usage, boss and enemy strategy pages, and character profiles with their story roles.
+        Nothing here is filler — if an entry is listed, you can click through to the full guide.
+      </p>
+      <p class="text-horror-text-secondary leading-relaxed">
+        Looking for the route itself instead? The <a href="/walkthrough" class="text-horror-red hover:underline">chapter-by-chapter walkthrough</a>
+        puts every item and boss in story order, and the <a href="/enemies" class="text-horror-red hover:underline">enemies guide</a>
+        explains how to handle each threat when you meet it.
+      </p>
+    </section>
+
+    <section class="mb-12" aria-labelledby="weapons">
+      <h2 id="weapons" class="text-2xl font-bold text-horror-text mb-4">Weapons</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-6">
+        The complete Resident Evil Requiem weapons list documented on the site, from Grace\'s starting handgun to the post-game knife.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {weapons.map((w) => (
           <a
-            href={db.href}
-            class="group p-5 rounded-xl border border-horror-border bg-horror-surface/50 hover:bg-horror-surface hover:border-horror-red/50 transition-all"
+            href={`/weapons/${w.slug}`}
+            class="flex items-center gap-3 p-4 rounded-lg border border-horror-border bg-horror-surface/50 hover:border-horror-red/50 hover:bg-horror-surface transition-colors group"
           >
-            <div class="flex items-center gap-3 mb-3">
-              <Icon name={db.icon} class="w-6 h-6 text-horror-red" />
-              <div class="font-bold text-horror-text group-hover:text-horror-red transition-colors">{db.title}</div>
+            <div class="p-2 rounded-lg bg-horror-red/10 text-horror-red">
+              <Icon name="lucide:target" class="w-4 h-4" />
             </div>
-            <p class="text-sm text-horror-text-secondary">{db.description}</p>
+            <div class="flex-1 min-w-0">
+              <div class="text-horror-text font-semibold text-sm group-hover:text-horror-red transition-colors">{w.name}</div>
+              <div class="text-horror-text-muted text-xs">{w.detail}</div>
+            </div>
+            <Icon name="lucide:arrow-right" class="w-4 h-4 text-horror-text-muted group-hover:text-horror-red transition-colors" />
           </a>
         ))}
       </div>
     </section>
 
-    <section class="rounded-xl border border-horror-border bg-horror-surface p-5 sm:p-6">
-      <h2 class="text-2xl font-bold text-horror-text mb-4">About the Database</h2>
+    <section class="mb-12" aria-labelledby="items">
+      <h2 id="items" class="text-2xl font-bold text-horror-text mb-4">Items &amp; Key Items</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-6">
+        The site\'s Resident Evil Requiem items list: story-critical key items, healing consumables and ammo resources. The two quartz-adjacent
+        key items tie directly into the verified puzzle pages — the
+        <a href="/puzzles/moon-quartz-box" class="text-horror-red hover:underline">Moon Quartz Box</a> and
+        <a href="/puzzles/star-quartz-box" class="text-horror-red hover:underline">Star Quartz Box</a> solutions.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {items.map((i) => (
+          <a
+            href={`/items/${i.slug}`}
+            class="flex items-center gap-3 p-4 rounded-lg border border-horror-border bg-horror-surface/50 hover:border-horror-green/50 hover:bg-horror-surface transition-colors group"
+          >
+            <div class="p-2 rounded-lg bg-horror-green/10 text-horror-green">
+              <Icon name="lucide:box" class="w-4 h-4" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-horror-text font-semibold text-sm group-hover:text-horror-green transition-colors">{i.name}</div>
+              <div class="text-horror-text-muted text-xs">{i.detail}</div>
+            </div>
+            <Icon name="lucide:arrow-right" class="w-4 h-4 text-horror-text-muted group-hover:text-horror-green transition-colors" />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-12" aria-labelledby="enemies">
+      <h2 id="enemies" class="text-2xl font-bold text-horror-text mb-4">Enemies</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-6">
+        The major enemies and bosses documented on the site. Each has a full strategy page with weaknesses, attack patterns and loadout advice.
+        For the regular infected and how to handle them between boss fights, see the
+        <a href="/enemies" class="text-horror-red hover:underline">enemies guide</a>.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {enemies.map((e) => (
+          <a
+            href={`/bosses/${e.slug}`}
+            class="flex items-center gap-3 p-4 rounded-lg border border-horror-border bg-horror-surface/50 hover:border-horror-red/50 hover:bg-horror-surface transition-colors group"
+          >
+            <div class="p-2 rounded-lg bg-horror-red/10 text-horror-red">
+              <Icon name="lucide:skull" class="w-4 h-4" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-horror-text font-semibold text-sm group-hover:text-horror-red transition-colors">{e.name}</div>
+              <div class="text-horror-text-muted text-xs">{e.detail}</div>
+            </div>
+            <Icon name="lucide:arrow-right" class="w-4 h-4 text-horror-text-muted group-hover:text-horror-red transition-colors" />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-12" aria-labelledby="characters">
+      <h2 id="characters" class="text-2xl font-bold text-horror-text mb-4">Characters</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-6">
+        The three core characters of the story, each with a full profile covering their role, relationships and story beats. Leon\'s page in
+        particular doubles as the companion to his chapters — see
+        <a href="/characters/leon-kennedy" class="text-horror-red hover:underline">Leon S. Kennedy</a> for his route from East Raccoon City to the RPD.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {characters.map((c) => (
+          <a
+            href={`/characters/${c.slug}`}
+            class="flex items-center gap-3 p-4 rounded-lg border border-horror-border bg-horror-surface/50 hover:border-horror-red/50 hover:bg-horror-surface transition-colors group"
+          >
+            <div class="p-2 rounded-lg bg-horror-red/10 text-horror-red">
+              <Icon name="lucide:users" class="w-4 h-4" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-horror-text font-semibold text-sm group-hover:text-horror-red transition-colors">{c.name}</div>
+              <div class="text-horror-text-muted text-xs">{c.detail}</div>
+            </div>
+            <Icon name="lucide:arrow-right" class="w-4 h-4 text-horror-text-muted group-hover:text-horror-red transition-colors" />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-12" aria-labelledby="locations">
+      <h2 id="locations" class="text-2xl font-bold text-horror-text mb-4">Locations</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-6">
+        The major areas of the game and the page on this site that covers each one. Areas without a dedicated page link to the
+        <a href="/walkthrough" class="text-horror-red hover:underline">walkthrough chapter</a> where you play through them.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {locations.map((l) => (
+          <a
+            href={l.href}
+            class="flex items-center gap-3 p-4 rounded-lg border border-horror-border bg-horror-surface/50 hover:border-horror-red/50 hover:bg-horror-surface transition-colors group"
+          >
+            <div class="p-2 rounded-lg bg-horror-red/10 text-horror-red">
+              <Icon name="lucide:map-pin" class="w-4 h-4" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-horror-text font-semibold text-sm group-hover:text-horror-red transition-colors">{l.name}</div>
+              <div class="text-horror-text-muted text-xs">{l.detail}</div>
+            </div>
+            <Icon name="lucide:arrow-right" class="w-4 h-4 text-horror-text-muted group-hover:text-horror-red transition-colors" />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="rounded-xl border border-horror-border bg-horror-surface p-5 sm:p-6" aria-labelledby="verification">
+      <h2 id="verification" class="text-2xl font-bold text-horror-text mb-4">How Entries Are Verified</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-3">
+        Every entry in this database comes from the site\'s own content collections — nothing is listed that doesn\'t have a full page behind it.
+        Facts on those pages (locations, puzzle codes, boss weaknesses) are tracked in a fact registry where each claim is marked by its source
+        strength: <strong class="text-horror-text">verified</strong> (first-hand or official),
+        <strong class="text-horror-text">corroborated</strong> (two or more independent guides agree),
+        <strong class="text-horror-text">community</strong> (reported by players only), or flagged as unverified and removed from pages entirely.
+      </p>
       <p class="text-horror-text-secondary leading-relaxed">
-        This database hub connects every Resident Evil Requiem guide on the site. Each section is structured for both players and AI search engines, with clear entity relationships, timelines, and FAQ schemas. Use the cards above to navigate directly to the topic you need.
+        That\'s why some popular "facts" you may have read elsewhere — invented enemy names, unconfirmed boss HP numbers — deliberately don\'t appear
+        here. If an entry is in this database, its page tells you what is confirmed and what is still community-reported.
       </p>
     </section>
   </div>
