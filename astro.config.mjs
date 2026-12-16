@@ -30,7 +30,6 @@ export default defineConfig({
     sitemap({
       filter: (page) => !page.includes('/search'),
       changefreq: 'weekly',
-      lastmod: new Date(),
       priority: 0.7,
       entryLimit: 50000,
     }),
