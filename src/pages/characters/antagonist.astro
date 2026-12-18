@@ -1,0 +1,139 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import VerificationBlock from '../../components/VerificationBlock.astro';
+import FAQSection from '../../components/FAQSection.astro';
+
+const toc = [
+  { id: 'who-is-the-villain', label: 'Who is the villain in Resident Evil Requiem?' },
+  { id: 'victor-gideon-identity-motive', label: 'Victor Gideon: identity and motive' },
+  { id: 'the-connections-cloning-program', label: 'The Connections and the cloning program' },
+  { id: 'boss-encounters', label: 'Where you fight the antagonists (boss encounters)' },
+  { id: 'endings-antagonist', label: 'How the two endings treat the antagonist' },
+  { id: 'faq', label: 'Antagonist FAQ' },
+  { id: 'related-guides', label: 'Related character and boss guides' },
+];
+
+const faqs = [
+  {
+    question: 'Who is the villain in Resident Evil Requiem?',
+    answer:
+      "Victor Gideon is the game's main villain and final boss. He appears twice as an antagonist: first in a highway motorcycle pursuit with the Garmr bioweapons during Leon's ride to Raccoon City Center, then as the mutated final boss fought in two phases at the ARK.",
+  },
+  {
+    question: 'Who is Zeno in Resident Evil Requiem?',
+    answer:
+      "Zeno is an agent of The Connections with a Wesker-like presence. Zeno only acts in the alternate ending: if Grace destroys Elpis, Leon dies at Zeno's hands.",
+  },
+  {
+    question: 'What is The Connections in Resident Evil Requiem?',
+    answer:
+      'The Connections is the organization behind the cloning program. They created Emily (designated Subject 171), a clone blinded by human experimentation, and the experimental bioweapons Leon encounters across Raccoon City.',
+  },
+  {
+    question: 'Does the villain fight decide the ending?',
+    answer:
+      "No. The ending branches only on Grace's final choice about Elpis at the ARK central console. In the true ending Leon is cured and kills the mutated Victor Gideon; in the alternate ending Leon dies at Zeno's hands instead.",
+  },
+  {
+    question: 'Where do you fight Victor Gideon?',
+    answer:
+      'You first face him in the Victor and Garmrs highway pursuit during Leon\'s campaign, then as the final boss — mutated, in two phases — at the ARK in the game\'s last chapter.',
+  },
+];
+---
+
+<MainLayout
+  title="Resident Evil Requiem Antagonist: Victor Gideon, The Connections & Every Villain Fight"
+  description="Full Resident Evil Requiem antagonist guide: who the villain is, Victor Gideon's identity and motive, The Connections cloning program, every boss encounter with the antagonists, and how the two endings treat them."
+  keywords={['resident evil requiem antagonist', 'resident evil requiem villain', 'victor gideon', 'the connections', 'resident evil requiem final boss']}
+  currentPath="/characters/antagonist"
+>
+  <Breadcrumb items={[{ label: 'Characters', href: '/characters' }, { label: 'Antagonist', href: '/characters/antagonist' }]} />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <h1 class="text-3xl sm:text-4xl font-black text-horror-text mb-4">
+      Resident Evil Requiem Antagonist: Victor Gideon and The Connections
+    </h1>
+    <p class="text-horror-text-secondary leading-relaxed mb-8">
+      The resident evil requiem villain roster is built around one central antagonist — <strong>Victor Gideon</strong> — backed by the shadowy organization <strong>The Connections</strong> and its cloning program. This profile covers who the villain is, his motives, every boss encounter where you fight him or his organization's creations, and how the two endings treat him. Spoilers ahead.
+    </p>
+
+    <TableOfContents items={toc} />
+
+    <section id="who-is-the-villain" class="mb-10 scroll-mt-28">
+      <h2 class="text-2xl font-bold text-horror-text mb-4">Who is the villain in Resident Evil Requiem?</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-4">
+        The main antagonist of Resident Evil Requiem is <strong>Victor Gideon</strong>. He is the game's final boss, fought in a two-phase battle in which he mutates into a much larger monster after taking enough damage. Gideon is not a lone actor: he operates within <strong>The Connections</strong>, the bioweapon organization behind the experiments at the Rhodes Hill Care Center and the creation of the clones and bioweapons that Grace and Leon confront across the campaign.
+      </p>
+      <p class="text-horror-text-secondary leading-relaxed">
+        Alongside Gideon, <strong>Zeno</strong> serves as a Connections agent with a distinctly Wesker-like presence. Zeno does not decide the ending — but in the alternate ending, it is at Zeno's hands that Leon dies.
+      </p>
+    </section>
+
+    <section id="victor-gideon-identity-motive" class="mb-10 scroll-mt-28">
+      <h2 class="text-2xl font-bold text-horror-text mb-4">Victor Gideon: identity and motive</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-4">
+        Victor Gideon first crosses Leon's path during the highway pursuit to Raccoon City Center, where mutated <strong>Garmr</strong> dogs ambush Leon on his motorcycle and Gideon gives chase on another. By the time the story reaches the <strong>ARK</strong> in the final chapter, Gideon's role as the resident evil requiem antagonist is explicit: he stands between the protagonists and the fate of <strong>Elpis</strong>, the antiviral cure created by Oswell E. Spencer that the ending pivots on.
+      </p>
+      <p class="text-horror-text-secondary leading-relaxed">
+        His motive aligns with The Connections' broader program: control of the experimental bioweapons and the cloning research grown out of the Care Center — including Emily, the Subject 171 clone whose existence Grace uncovers in the isolation ward. Gideon's final mutation is the physical expression of that program, and defeating him is what allows the true ending's cure to spread.
+      </p>
+    </section>
+
+    <section id="the-connections-cloning-program" class="mb-10 scroll-mt-28">
+      <h2 class="text-2xl font-bold text-horror-text mb-4">The Connections and the cloning program</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-4">
+        <strong>The Connections</strong> is the organization pulling the strings behind the Requiem outbreak. Its cloning program is the horror at the heart of the Care Center: Emily is a clone — <strong>Subject 171</strong> — blinded by human experimentation, and the dark corridors and labs Grace navigates are the program's byproducts.
+      </p>
+      <p class="text-horror-text-secondary leading-relaxed">
+        The program also produced the combat bioweapons Leon fights on his route: the Garmr pack, the Tyrant T-501 that stalks the RPD, the Super Tyrant outside it, Plant 43 blocking the ARK entrance, and the Commander who drops the Mortal Edge. For the full boss-by-boss breakdown, see the [boss hub](/bosses).
+      </p>
+    </section>
+
+    <section id="boss-encounters" class="mb-10 scroll-mt-28">
+      <h2 class="text-2xl font-bold text-horror-text mb-4">Where you fight the antagonists (boss encounters)</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-4">The antagonist-related boss encounters are spread across both campaigns:</p>
+      <ul class="list-disc pl-5 space-y-2 text-horror-text-secondary text-sm mb-4">
+        <li><a href="/bosses/chunk" class="text-horror-red hover:underline">Chunk</a> — fought twice in the Care Center (Grace's optional East Wing fight and Leon's Attic fight), a product of the facility's experiments.</li>
+        <li><a href="/bosses/blister-borne" class="text-horror-red hover:underline">Blister Borne</a> — Leon's cyst-covered boss fight in the chapel courtyard, with ties to the Blister Head experiments.</li>
+        <li><a href="/bosses/titan-spinner" class="text-horror-red hover:underline">Titan Spinner</a> — the giant spider boss in a ruined East Raccoon City building during Leon's campaign.</li>
+        <li><a href="/bosses/emily-transformed" class="text-horror-red hover:underline">Emily (Transformed)</a> — the scripted mutation after the helicopter crash, a direct consequence of The Connections' cloning program.</li>
+        <li><strong>Victor and Garmrs</strong> — the highway pursuit where Gideon himself first gives chase.</li>
+        <li><strong>Victor Gideon (mutated, final boss)</strong> — the two-phase final battle at the ARK.</li>
+      </ul>
+      <p class="text-horror-text-secondary leading-relaxed">
+        Grace's stalker, <a href="/bosses/shadow-ghost" class="text-horror-red hover:underline">The Girl (Shadow Ghost)</a>, is tied to the same web of experiments even though she is not an agent of The Connections.
+      </p>
+    </section>
+
+    <section id="endings-antagonist" class="mb-10 scroll-mt-28">
+      <h2 class="text-2xl font-bold text-horror-text mb-4">How the two endings treat the antagonist</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-4">
+        The ending branches on exactly one choice: Grace's final decision about Elpis at the ARK central console.
+      </p>
+      <ul class="list-disc pl-5 space-y-2 text-horror-text-secondary text-sm">
+        <li><strong>True (Hope) ending</strong> — Elpis is released. Leon is cured of his T-virus strain and kills the mutated Victor Gideon; the Raccoon City Syndrome victims are cured and Emily is freed.</li>
+        <li><strong>Alternate (Destruction) ending</strong> — Elpis is destroyed, the ARK falls, and Leon dies at Zeno's hands while Gideon's program is never publicly undone.</li>
+      </ul>
+      <p class="text-horror-text-secondary leading-relaxed mt-4">
+        In other words, the antagonist's fate is an <em>outcome</em> of the Elpis choice, not a cause of it. The full branching breakdown lives in the [endings guide](/story/endings).
+      </p>
+    </section>
+
+    <VerificationBlock status="corroborated" lastChecked="September 2026" sources={[{ label: 'Game8 boss list', url: 'https://game8.co/games/Resident-Evil-Requiem/archives/582585' }, { label: 'Game8 endings guide', url: 'https://game8.co/games/Resident-Evil-Requiem/archives/582587' }]} />
+
+    <section id="faq" class="mb-10 scroll-mt-28">
+      <h2 class="text-2xl font-bold text-horror-text mb-6">Antagonist FAQ</h2>
+      <FAQSection faqs={faqs} />
+    </section>
+
+    <section id="related-guides" class="scroll-mt-28">
+      <h2 class="text-2xl font-bold text-horror-text mb-4">Related character and boss guides</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-4">
+        Want to keep digging? Browse the full [character profiles](/characters) — including [Grace Ashcroft](/characters/grace-ashcroft), [Leon S. Kennedy](/characters/leon-kennedy) and [Emily](/characters/emily) — or work through the complete [boss guides](/bosses) for every antagonist-related encounter, from [Chunk](/bosses/chunk) and [Blister Borne](/bosses/blister-borne) to the [Titan Spinner](/bosses/titan-spinner) and [Emily (Transformed)](/bosses/emily-transformed). The [endings guide](/story/endings) closes the loop on Victor Gideon's fate.
+      </p>
+    </section>
+  </div>
+</MainLayout>
