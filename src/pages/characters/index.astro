@@ -188,7 +188,7 @@ const faqSchema = {
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {roleTypes.map((roleType) => (
           <a
-            href={`/characters/${roleTypeSlugs[roleType]}`}
+            href={roleType === 'boss' ? '/bosses' : `/characters/${roleTypeSlugs[roleType]}`}
             class="group p-5 rounded-xl border border-horror-border bg-horror-surface/50 hover:bg-horror-surface hover:border-horror-red/50 transition-all"
           >
             <div class="font-bold text-horror-text group-hover:text-horror-red transition-colors mb-1">{roleTypeLabels[roleType]}</div>

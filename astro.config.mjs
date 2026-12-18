@@ -25,6 +25,12 @@ function rehypeLazyImages() {
 export default defineConfig({
   site: 'https://requiemguide.com',
   output: 'static',
+  redirects: {
+    '/characters/bosses': {
+      status: 301,
+      destination: '/bosses',
+    },
+  },
   integrations: [
     mdx(),
     sitemap({
