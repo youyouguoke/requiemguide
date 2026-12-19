@@ -31,8 +31,12 @@ const recommendedWeapon = boss.data.recommendedWeapon ? allWeapons.find((w) => b
 
 const relatedBosses = allBosses.filter((b) => b.slug !== boss.slug).slice(0, 3);
 
-const pageTitle = `How to Beat ${boss.data.title} | Resident Evil Requiem`;
-const pageDescription = `Struggling with ${boss.data.title} in Resident Evil Requiem? Find the weakness, attack patterns, recommended weapons, and phase-by-phase strategy.`;
+const pageTitle = boss.slug === 'chunk'
+  ? 'How to Beat Chunk in Resident Evil Requiem'
+  : `How to Beat ${boss.data.title} | Resident Evil Requiem`;
+const pageDescription = boss.slug === 'chunk'
+  ? 'Chunk 的攻击方式、弱点和推荐配装，按战斗阶段讲清楚，带你打完这场首领战。'
+  : `Struggling with ${boss.data.title} in Resident Evil Requiem? Find the weakness, attack patterns, recommended weapons, and phase-by-phase strategy.`;
 
 const breadcrumbItems = [
   { label: 'Bosses', href: '/bosses' },
