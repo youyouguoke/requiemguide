@@ -66,9 +66,6 @@ tips:
   - "If you have the Requiem magnum, pop distant cysts before the boss can close the gap."
 hardcoreTips:
   - "On Hardcore, cysts take more shots to pop. Bring more shotgun shells than you think you need."
-  - "Don't waste handgun ammo on body shots; only cyst damage matters."
-  - "Check crates near the church entrance for a shotgun shell resupply."
-  - "Poison cloud lingers after Cyst Burst; reposition before the next cyst."
 faq:
   - question: "What is the Blister Borne weakness in Resident Evil Requiem?"
     answer: "The orange cysts covering its body are the weak points. Shooting them causes explosions and staggers the boss."
@@ -91,56 +88,70 @@ faq:
   - question: "How do you avoid the Blister Borne poison cloud?"
     answer: "Move away immediately after popping a cyst. The cloud lingers for several seconds and deals damage over time."
 related: ["shadow-ghost", "titan-spinner", "chunk", "emily-transformed"]
-keywords: ["Blister Borne boss guide", "Blister Borne weakness", "Resident Evil Requiem Blister Borne", "how to beat Blister Borne", "RE9 Blister Borne", "Blister Borne location Resident Evil Requiem", "Blister Borne cysts"]
+keywords: ["blister borne resident evil requiem", "blister borne weakness", "blister borne boss fight", "how to beat blister borne", "Blister Borne location Resident Evil Requiem", "Blister Borne cysts"]
 updated: 2026-09-18
 verification: "corroborated"
 ---
 
-The **Blister Borne** is a grotesque, spiny mutant that Leon fights shortly after meeting Grace and Emily at the church in Chapter 2 of *Resident Evil Requiem*. Its body is covered in pulsing orange cysts that serve as its primary weak points.
+The **Blister Borne** boss fight is one of Leon's first major encounters in *Resident Evil Requiem*. Triggered at the Care Center chapel courtyard in Chapter 2, right after Leon meets Grace and Emily, this blister borne resident evil requiem fight rewards accuracy over raw firepower: the blister borne weakness is a set of four pulsing orange cysts that explode and stagger the boss when shot.
 
-This guide covers the Blister Borne location, weakness, recommended loadout, every attack pattern, phase-by-phase strategy, and tips for beating it on Standard and Hardcore difficulty.
+This guide walks through how to beat blister borne step by step — preparation, phase breakdown, the weakness and resistance chart, loadout, positioning, and the pickups waiting after the fight. For other encounters, browse the full [Resident Evil Requiem boss list](/bosses) or check the [boss weakness database](/bosses/weaknesses).
 
-## Blister Borne Overview
+## 这场仗开始前的准备
 
-| Stat | Value |
+Before the blister borne boss fight starts, use the crates near the church entrance to top off your shotgun shells. The fight happens in a courtyard with only a few pillars for cover, so go in with healing stocked and a ranged option for distant cysts. If you carry the Requiem magnum, you can pop far-side cysts before the boss closes the gap.
+
+## 战斗阶段一览
+
+The fight escalates in three stages. Phase 1 (Cyst Hunt) opens with Lunge and Acid Spit while all four cysts are exposed. Phase 2 (Poison Cloud) begins after the first cysts pop — bursts leave lingering poison clouds and the boss adds Ground Slam. Phase 3 (Final Frenzy) starts once most cysts are destroyed: the Blister Borne lunges repeatedly and trails acid across the courtyard.
+
+## 弱点与抗性表
+
+| Category | Detail |
 | --- | --- |
-| Location | Care Center chapel courtyard |
-| Chapter | 2 |
-| Difficulty | Medium-Hard |
-| Weakness | Orange cysts |
-| Resists | Body shots, non-weak point handgun fire |
-| Recommended Weapon | MSBG 500 shotgun |
-| Reward | Church exit / story progression |
+| Weakness | Orange/yellow cysts (1 on the back, exposed early; 3 across chest/stomach) |
+| Weakness effect | Explosions, stagger, and exposed damage windows |
+| Resists | Body shots; handgun bullets anywhere off the cysts |
+| Bonus weak interaction | Explosive canisters also stagger it |
+| Recommended weapon | MSBG 500 shotgun |
 
-The Blister Borne is a mobility-focused boss that rewards patience and accuracy. Unlike Chunk, who can be beaten with raw shotgun damage, the Blister Borne requires you to target specific cysts to make progress.
+Handgun fire that misses a cyst is wasted ammo. Every shot should target a cyst — that is the whole basis of how to beat blister borne efficiently.
 
-## Where to Find Blister Borne
+## 推荐配装
 
-The Blister Borne fight is triggered automatically on the church grounds after the cutscene where Leon, Grace, and Emily regroup. The arena is the courtyard in front of the church, with limited pillars for cover.
+- **MSBG 500 shotgun** — the reliable pick for popping cysts at close range
+- **A healthy stock of Shotgun Shells** — cysts absorb more shots than they look like they should
+- **S&S M232 handgun** — backup for any ordinary enemies that wander into the arena
+- **Green Herbs x 2** — the lunge and poison cloud hit hard
+- **Requiem magnum (optional)** — for distant limb cysts before the boss closes in
 
-## Best Loadout for Blister Borne
+## 开场站位与走位
 
-Before the fight, make sure you have:
+When the cutscene ends, keep mid-range distance from the boss and let the back cyst expose itself first. Circle the courtyard clockwise or counterclockwise — never back straight up, since the Lunge tracks your retreat line. Use the pillars to break line of sight against Acid Spit, and pre-plan your dodge direction each time the boss crouches to leap.
 
-- **MSBG 500 shotgun** — the verified pick for popping cysts at close range
-- **A healthy stock of Shotgun Shells** — cysts absorb more ammo than they look
-- **S&S M232 handgun** — backup for common enemies that enter the arena
-- **Green Herbs x 2** — the lunge and poison cloud deal heavy damage
-
-## Phase-by-Phase Strategy
+## 各阶段应对
 
 ### Phase 1: Cyst Hunt
-
-The Blister Borne uses Lunge and Acid Spit while cysts are exposed on its torso and limbs. Focus on one cyst at a time. Each cyst pop causes a stagger and opens a damage window. The back cyst is exposed early; the chest and stomach cysts are easiest with the shotgun.
+Focus one cyst at a time. Each pop causes a stagger and opens a damage window — unload into the exposed area, then reposition. The chest and stomach cysts are easiest with the shotgun at pillar gaps.
 
 ### Phase 2: Poison Cloud
-
-After the first cysts pop, they release poison clouds when destroyed. The Blister Borne also uses Ground Slam more frequently. Reposition after each cyst pop and never stand in the poison cloud.
+Every burst now leaves a lingering poison cloud that deals damage over time. Pop a cyst, step away, wait out the cloud, then re-engage. The boss mixes in Ground Slam more often here; back off when you see the wind-up.
 
 ### Phase 3: Final Frenzy
+With most cysts destroyed, the Blister Borne lunges repeatedly and leaves acid trails. Save your heaviest ammo for the final cysts, keep circling, and end the fight before you run out of courtyard to run in.
 
-With most cysts destroyed, the Blister Borne lunges repeatedly and leaves acid trails. Circle the courtyard and use pillars for cover. Save your remaining heavy ammo for the last cysts and finish the fight quickly.
+## 常见翻车点
 
-## Visual Guide
+- **Spraying body shots.** Handgun bullets off the cysts barely chip the boss; the blister borne weakness only reacts to cyst damage.
+- **Standing in poison clouds.** After each Cyst Burst the cloud lingers several seconds — reposition before starting the next cyst.
+- **Dodging the Lunge backward.** Dodge sideways as it leaves the ground instead; straight-back retreats get clipped.
+- **Burning all heavy ammo early.** The Final Frenzy phase is where the Requiem magnum and remaining shells matter most.
+- **Ignoring Hardcore ammo math.** On Hardcore, cysts take more shots to pop; bring far more shotgun shells than you think you need.
+
+## 打赢后拾取清单
+
+Winning the blister borne boss fight unlocks the church exit and progresses the story toward the Care Center. Before leaving, sweep the courtyard: you can pick up a small drop of Shotgun Shells from the fight, and the crates near the church entrance usually still hold a resupply. Then head through the newly opened church exit to continue Chapter 2.
+
+Need help with other bosses? The full [boss guide hub](/bosses) and the [weakness chart](/bosses/weaknesses) cover every encounter in Resident Evil Requiem.
 
 ![Blister Borne boss weakness guide in Resident Evil Requiem showing the church courtyard arena](/images/requiem_survival_guide_the_executioner_boss_strategy_050.jpg)
