@@ -92,58 +92,72 @@ faq:
   - question: "Is the Shadow Ghost called The Girl?"
     answer: "Yes. The Shadow Ghost is also referred to as The Girl by some players and in-game documents."
 related: ["blister-borne", "titan-spinner", "chunk", "emily-transformed"]
-keywords: ["Shadow Ghost boss guide", "Shadow Ghost weakness", "Resident Evil Requiem Shadow Ghost", "how to beat Shadow Ghost", "RE9 Shadow Ghost", "The Girl boss guide", "Shadow Ghost location Resident Evil Requiem"]
+keywords: ["Shadow Ghost boss guide", "Shadow Ghost weakness", "Resident Evil Requiem Shadow Ghost", "how to beat Shadow Ghost", "RE9 Shadow Ghost", "shadow ghost re9", "The Girl boss guide", "Shadow Ghost location Resident Evil Requiem"]
 updated: 2026-09-18
 verification: "community"
 ---
 
-The **Shadow Ghost** — officially called **The Girl** — is a recurring stalker in *Resident Evil Requiem*. She haunts the dark corridors of the Rhodes Hill Care Center and reacts aggressively to sound and movement. She cannot be killed with ordinary weapons; light is your only real defense, and the main battle takes place at the Water Treatment Plant late in Grace's campaign.
+How to beat Shadow Ghost in *Resident Evil Requiem* (RE9): this guide breaks the Shadow Ghost boss fight into preparation, combat phases, the Shadow Ghost weakness table, loadout, stealth-phase counters, per-phase tactics, common mistakes, and post-fight pickups. For other bosses, see the [full boss list](/bosses) or the [boss weakness database](/bosses/weaknesses).
 
-This guide covers the Shadow Ghost location, weakness, recommended loadout, attack patterns, phase strategy, and tips for beating it on Standard and Hardcore difficulty.
+## 开战前的准备
 
-## Shadow Ghost Overview
+The Shadow Ghost — officially called **The Girl** in Resident Evil Requiem — is a stalker you cannot kill with raw damage. She reacts to sound and is hurt by light, so the fight is really a light-management problem. Before the Water Treatment Plant battle, refill your flashlight battery, stock a couple of flares, and keep handgun ammo light: you only shoot during short stagger windows. Walk, don't sprint — noise pulls her to you faster.
 
-| Stat | Value |
+## 战斗阶段一览
+
+| Phase | When it happens | What the ghost does | Your goal |
+| --- | --- | --- | --- |
+| 1. Stalk | Early encounters in Care Center corridors | Appears in the dark, reacts to sound and movement | Repel her with the flashlight and reach the next light source |
+| 2. Chase | Mid-battle at the Water Treatment Plant | Dashes at Grace when provoked or when the battery is low | Turn on lamps, throw flares, create safe zones |
+| 3. Retreat | Final battle | Teleports behind Grace and attacks from the rear | Keep moving, listen for audio cues, hold light on her until the exit unlocks |
+
+## 弱点与抗性表
+
+| Category | Detail |
 | --- | --- |
-| Location | Water Treatment Plant, Rhodes Hill Care Center |
-| Chapter | 3 |
-| Difficulty | Medium |
-| HP | Cannot be killed directly; repelled by light |
-| Weakness | Light sources (flashlight, flares, lamps) |
-| Resists | Dark environments, raw gun damage without light |
-| Recommended Weapon | Flashlight + S&S M232 handgun |
-| Reward | Exit from Water Treatment Plant |
+| Weakness | Light sources — flashlight, flares, overhead lamps |
+| Weakness effect | Recoils and staggers, opening a short damage window for headshots |
+| Resists | Raw gun damage without light |
+| Resists | Dark environments |
+| Cannot be killed | She must be repelled, not destroyed |
 
-The Shadow Ghost is a unique boss because it is not defeated by raw damage. Instead, Grace must manage light sources and use the brief stagger windows to deal damage. This makes it a resource-management fight rather than a DPS race.
+The Shadow Ghost weakness is light and light only — bullets outside a stagger window barely matter.
 
-## Where to Find the Shadow Ghost
+## 推荐配装
 
-The main Shadow Ghost battle is triggered at the Water Treatment Plant late in Grace's campaign. Before that, the ghost appears in several dark corridors as a stalking enemy that cannot be killed. The final battle ends when the ghost retreats and the exit unlocks.
+- **Flashlight (full battery)** — your primary tool in every phase
+- **S&S M232 handgun** — for headshots during stagger windows
+- **Handgun Ammo** — a small reserve is enough; don't spray
+- **Flares x 2-3** — instant safe zones in large rooms
+- **Green Herbs x 2** — for the unavoidable hits during chases
 
-## Best Loadout for the Shadow Ghost
+## 隐身阶段的对策
 
-Before the fight, make sure you have:
+When the ghost vanishes, don't freeze and don't sprint. Listen for the audio cue — her reappearance is telegraphed by a distinct sound, usually behind Grace. Turn toward the cue with the flashlight already raised, and pre-light the room by switching on overhead lamps before she re-emerges. If you have a flare, dropping one at your feet while she is invisible gives you a guaranteed safe pocket.
 
-- **Flashlight with full battery** — The most important tool
-- **S&S M232 handgun** — For stagger windows
-- **Handgun Ammo** — only needed for short stagger windows
-- **Flares x 2-3** — Create safe zones in large rooms
-- **Green Herbs x 2** — For unavoidable damage
+## 各阶段应对
 
-## Phase-by-Phase Strategy
+**Phase 1 – Stalk:** walk slowly, keep the flashlight aimed at her whenever she is visible, and move between light sources. These encounters teach the mechanics; you cannot lose them permanently, but wasting battery here hurts later.
 
-### Phase 1: Stalk (Early Encounters)
+**Phase 2 – Chase:** when she dashes, stop it by shining the flashlight directly on her. Keep your distance, circle pillars and equipment to avoid the swipe, and never sprint unless a lamp switch is within reach.
 
-The Shadow Ghost appears in dark corridors and reacts to sound and movement. Walk slowly, keep the flashlight aimed at it, and move toward the nearest light source. These encounters are not full boss fights; they teach the mechanics.
+**Phase 3 – Retreat:** she teleports and attacks from behind. Keep moving, follow the audio cues, light her up on every reappearance, and land S&S M232 headshots during the stagger windows. Hold the loop until the exit unlocks — the fight ends when she retreats, not when her health hits zero.
 
-### Phase 2: Chase (Mid-Battle)
+## 常见翻车点
 
-In the Water Treatment Plant, the ghost dashes toward Grace when provoked or when the flashlight battery is low. Turn on overhead lamps or throw flares to create safe zones. Do not sprint unless absolutely necessary, because sound attracts the ghost.
+- **Sprinting everywhere.** Sound draws the ghost faster than anything else.
+- **Ignoring battery.** A dead flashlight in the dark is the single most common way this Shadow Ghost boss fight goes wrong.
+- **Wasting ammo on body shots.** Only stagger-window headshots count.
+- **Standing still during the teleport.** Her behind-the-back swipe is nearly free damage if you freeze.
+- **Reactive lighting.** Turn lamps on before she enters the room, not after.
 
-### Phase 3: Retreat (Final Battle)
+On Hardcore she moves faster and the battery drains quicker — pre-plan your lamp route.
 
-The ghost teleports and attacks from behind. Keep moving, listen for audio cues, and shine light until the exit unlocks. Use the S&S M232 during stagger windows but do not waste ammo on body shots outside those windows.
+## 打赢后拾取清单
 
-## Visual Guide
+The Water Treatment Plant battle ends with progression, not loot:
 
-![Shadow Ghost boss guide in Resident Evil Requiem showing the Water Treatment Plant arena](/images/requiem_survival_guide_ending_explained_011.jpg)
+- Water Treatment Plant exit access — the path forward unlocks as she retreats
+- Anything left in the arena: check lamps and corners for ammo and healing pickups before leaving
+
+Once you're out, compare notes with the other encounters on the [boss guide hub](/bosses) — her light weakness is listed alongside every other boss in the [weakness chart](/bosses/weaknesses).
