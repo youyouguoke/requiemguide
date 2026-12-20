@@ -97,7 +97,7 @@ updated: 2026-09-18
 verification: "community"
 ---
 
-How to beat Shadow Ghost in *Resident Evil Requiem* (RE9): this guide breaks the Shadow Ghost boss fight into preparation, combat phases, the Shadow Ghost weakness table, loadout, stealth-phase counters, per-phase tactics, common mistakes, and post-fight pickups. For other bosses, see the [full boss list](/bosses) or the [boss weakness database](/bosses/weaknesses).
+How to beat Shadow Ghost in *Resident Evil Requiem*, also known as shadow ghost re9 by players: this guide breaks the Shadow Ghost boss fight into preparation, combat phases, the Shadow Ghost weakness table, loadout, stealth-phase counters, per-phase tactics, common mistakes, and post-fight pickups. For other bosses, see the [full boss list](/bosses) or the [boss weakness database](/bosses/weaknesses).
 
 ## 开战前的准备
 
