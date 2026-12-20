@@ -1,6 +1,6 @@
 ---
-title: "Chunk"
-description: "Chunk boss guide for Resident Evil Requiem: both encounters (Grace's optional East Wing fight and Leon's Attic fight), weakness, recommended weapons, and strategy."
+title: "How to Beat Chunk in Resident Evil Requiem"
+description: "Chunk 的攻击方式、弱点和推荐配装，按战斗阶段讲清楚，带你打完这场首领战。"
 image: "/images/requiem_survival_guide_the_executioner_boss_strategy_043.jpg"
 location: "Rhodes Hill Care Center — two encounters (Grace & Leon)"
 hp: "High"
