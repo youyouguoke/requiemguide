@@ -1,100 +1,104 @@
 ---
-import { getCollection } from 'astro:content';
 import MainLayout from '../layouts/MainLayout.astro';
 import HubCard from '../components/HubCard.astro';
-import GuideCard from '../components/GuideCard.astro';
 import FAQAccordion from '../components/FAQAccordion.astro';
-import ProgressTracker from '../components/ProgressTracker.astro';
 import { Icon } from 'astro-icon/components';
-import { SITE } from '../lib/config';
 
-const title = "Stuck in Resident Evil Requiem? Puzzle Solutions, Boss Help & Walkthrough | Requiem Guide";
-const description = "Problem-solving guide for Resident Evil Requiem: exact puzzle codes and locations, boss weaknesses and strategies, key item locations, and chapter-by-chapter walkthrough context.";
-
-const guides = await getCollection('guide');
-const walkthroughChapters = guides
-  .filter((g) => g.data.category === 'walkthrough')
-  .sort((a, b) => (b.data.chapter || 0) - (a.data.chapter || 0));
-
-const latestWalkthroughs = walkthroughChapters.slice(0, 3);
-
-const puzzles = await getCollection('puzzle');
-const latestPuzzles = puzzles.slice(0, 6);
-
-const bosses = await getCollection('boss');
-const latestBosses = bosses.slice(0, 3);
-
-const progressChapters = walkthroughChapters
-  .sort((a, b) => (a.data.chapter || 0) - (b.data.chapter || 0))
-  .map((g) => ({
-    slug: g.slug,
-    title: g.data.title,
-    href: `/walkthrough/${g.slug}`,
-  }));
-
-const problemEntries = [
-  {
-    icon: 'lucide:puzzle',
-    label: "I'm stuck on a puzzle",
-    detail: 'Quartz boxes, safe codes, symbol sequences — exact answers.',
-    href: '/puzzles',
-  },
-  {
-    icon: 'lucide:lock',
-    label: "I can't open a door",
-    detail: 'What each lock needs and where to find it.',
-    href: '/puzzles',
-  },
-  {
-    icon: 'lucide:box',
-    label: "I can't find an item",
-    detail: 'Key items, where they spawn, and what they unlock.',
-    href: '/items',
-  },
-  {
-    icon: 'lucide:skull',
-    label: "I can't beat a boss",
-    detail: 'Weaknesses, patterns, and what to bring.',
-    href: '/bosses',
-  },
-  {
-    icon: 'lucide:map',
-    label: "I don't know where to go",
-    detail: 'Chapter-by-chapter route with objectives.',
-    href: '/walkthrough',
-  },
-  {
-    icon: 'lucide:film',
-    label: 'I want to know what happens',
-    detail: 'Story context, endings, and choice consequences.',
-    href: '/story/endings',
-  },
-];
+const title = 'Puzzle Solutions for Resident Evil Requiem — Quick Answers & Boss Counters | Requiem Guide';
+const description = 'Look up Resident Evil Requiem answers in one line: quartz box codes, safe combinations, blood analyzer nodes, boss weaknesses, and weapon and item entries — each quick answer links straight to its verified page.';
 
 const keywords = [
-  'resident evil requiem guide',
   'resident evil requiem puzzle solutions',
+  'resident evil requiem quick answers',
   'resident evil requiem walkthrough',
   'resident evil requiem boss guide',
   'resident evil requiem item locations',
 ];
 
+const puzzleQuick = [
+  {
+    title: 'All safe codes',
+    href: '/puzzles/safe-codes',
+    answer: 'Bar & Lounge opens with 10L-80R-30L — the full page lists all five safes with their Normal and Insanity combinations and rewards.',
+    tags: 'safe codes safes dial bar lounge examination room basement sterilization chamber monitor control room insanity antique coins',
+  },
+  {
+    title: 'Moon Quartz Puzzle Box',
+    href: '/puzzles/moon-quartz-box',
+    answer: 'Chairman\'s Office (West Wing 2F): use the desk Pencil on the torn notebook, then enter Moon → Sun → Star → Moon.',
+    tags: 'moon quartz box chairman office west wing pencil torn notebook symbols',
+  },
+  {
+    title: 'Sun Quartz Puzzle Box',
+    href: '/puzzles/sun-quartz-box',
+    answer: 'Lead Researcher\'s Office (East Wing 2F): melt the padlock with the Corrosive from the Conference Room, then input Star → Sun → Moon → Sun.',
+    tags: 'sun quartz box lead researcher office east wing corrosive conference room padlock',
+  },
+  {
+    title: 'Star Quartz Puzzle Box',
+    href: '/puzzles/star-quartz-box',
+    answer: 'Security Manager\'s Office in the Isolation Ward: the buttons are Braille, so bring Emily and enter Star → Star → Moon → Sun.',
+    tags: 'star quartz box security manager office isolation ward braille emily level 3 wristband',
+  },
+  {
+    title: 'Central Hall Quartz Mechanism',
+    href: '/puzzles/central-hall-quartz',
+    answer: 'Slot the Moon, Sun, and Star Quartz into their matching symbols on the Central Hall wall — the Courtyard door opens and you are out of the Care Center.',
+    tags: 'central hall quartz mechanism courtyard door slots moon sun star care center',
+  },
+  {
+    title: 'Blood Analyzer puzzles',
+    href: '/puzzles/blood-analyzer',
+    answer: 'Denatured Blood solves with a single click on the left-middle node — the page also covers Reversible, Converged, and the Insanity-only specimen.',
+    tags: 'blood analyzer denatured reversible converged polymerized atom grid blood lab steroids',
+  },
+];
+
+const bossQuick = [
+  {
+    title: 'Blister Borne',
+    href: '/bosses/blister-borne',
+    where: 'Chapter 2 · church courtyard',
+    answer: 'Pop the orange cysts one at a time with the MSBG 500 shotgun — every pop is a stagger window, and every burst leaves a poison cloud to step out of.',
+  },
+  {
+    title: 'Chunk',
+    href: '/bosses/chunk',
+    where: 'Rhodes Hill · East Wing & Attic',
+    answer: 'Headshots with the MSBG 500, explosives to force staggers — Grace\'s East Wing fight is optional, Leon\'s Attic fight is not.',
+  },
+  {
+    title: 'The Girl (Shadow Ghost)',
+    href: '/bosses/shadow-ghost',
+    where: 'Care Center · Water Treatment Plant',
+    answer: 'Light is the only real weapon — flashlight, flares, overhead lamps — then shoot the head during the brief stagger windows.',
+  },
+  {
+    title: 'Titan Spinner',
+    href: '/bosses/titan-spinner',
+    where: 'Chapter 6 · East Raccoon City',
+    answer: 'Skip the armored carapace and hammer the orange abdomen cluster with the Requiem magnum or explosives while you keep circling.',
+  },
+  {
+    title: 'Emily (Transformed)',
+    href: '/bosses/emily-transformed',
+    where: 'Water Treatment Plant · after the crash',
+    answer: 'Aim for the head and the exposed chest core — body shots waste ammo, and the encounter resolves as a scripted story beat, so just survive.',
+  },
+];
+
 const faqs = [
   {
-    question: 'How do I solve the Quartz puzzles in Resident Evil Requiem?',
-    answer: 'Each Quartz puzzle box has an exact symbol sequence. Our puzzle pages list the code, the box location, the required item, and what the reward unlocks — starting with the Sun Quartz Puzzle Box solution.',
+    question: 'How do I get a puzzle code as fast as possible?',
+    answer: 'Use the puzzle quick-answer list near the top of this page: the code is printed inline, and its entry link opens the full solution with the location, required item, and reward.',
   },
   {
-    question: 'Where do I find key items when I am missing one?',
-    answer: 'The item guides list each key item with its exact location, any prerequisite, and what it unlocks next, so you can get back on route quickly.',
+    question: 'What do I bring into my next boss fight?',
+    answer: 'Each boss quick answer names the weakness and the weapon that exploits it — the MSBG 500 shotgun alone covers both Chunk and Blister Borne.',
   },
   {
-    question: 'How do I beat bosses that are not taking damage?',
-    answer: 'Most bosses have a specific weak point that triggers staggers. Each boss guide covers the weakness, attack patterns, and a recommended loadout.',
-  },
-  {
-    question: 'What should I do after finishing a chapter?',
-    answer: 'Chapter walkthroughs list objectives, missable items, puzzle checkpoints, and the boss encounter, with a direct link to the next chapter.',
+    question: 'Do these answers hold up on Insanity difficulty?',
+    answer: 'Where a higher difficulty changes anything — like the safe combinations — the solution page flags it, so you always get the code for the mode you are playing.',
   },
 ];
 ---
@@ -107,8 +111,8 @@ const faqs = [
   type="website"
   image="/images/requiem_survival_guide_homepage_024.jpg"
 >
-  <!-- Hero: problem-first -->
-  <section class="relative overflow-hidden border-b border-horror-border min-h-[80vh] flex items-center">
+  <!-- Hero: H1 + one short hint + the lookup tool -->
+  <section class="relative overflow-hidden border-b border-horror-border">
     <div class="absolute inset-0 z-0">
       <img
         src="/images/requiem_survival_guide_homepage_024.jpg"
@@ -122,77 +126,70 @@ const faqs = [
       <div class="absolute inset-0 bg-horror-bg/60"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-horror-bg via-horror-bg/80 to-horror-bg/40"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-horror-bg via-transparent to-horror-bg/30"></div>
-
       <div class="absolute inset-0 opacity-10 pointer-events-none">
         <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-horror-red rounded-full blur-[120px]"></div>
         <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-horror-red/60 rounded-full blur-[140px]"></div>
       </div>
     </div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 lg:py-28 w-full">
-      <div class="max-w-3xl mb-10 sm:mb-12">
-        <div class="flex flex-wrap items-center gap-2 mb-6">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-horror-green/15 text-horror-green border border-horror-green/30 text-sm font-semibold">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10" />
-              <polyline points="12 6 12 12 16 14" />
-            </svg>
-            Updated September 2026
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-horror-red/15 text-horror-red border border-horror-red/30 text-sm font-semibold">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-            Spoiler-free sections
-          </span>
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-horror-text leading-[1.1] mb-6">
-          Stuck in Resident Evil Requiem?
-          <br />
-          <span class="text-horror-red">Find the exact answer.</span>
-        </h1>
-        <p class="text-lg sm:text-xl lg:text-2xl text-horror-text-secondary mb-4 max-w-2xl">
-          Puzzle codes, item locations, boss weaknesses, and where to go next — verified answers you can act on immediately, without digging through a full walkthrough.
-        </p>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 w-full">
+      <div class="flex flex-wrap items-center gap-2 mb-6">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-horror-green/15 text-horror-green border border-horror-green/30 text-sm font-semibold">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          Updated September 2026
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-horror-red/15 text-horror-red border border-horror-red/30 text-sm font-semibold">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          Spoiler-free sections
+        </span>
       </div>
 
-      <!-- Problem entry points -->
-      <div class="mb-4">
-        <h2 class="text-sm font-bold text-horror-text uppercase tracking-widest mb-4 flex items-center gap-2">
-          <Icon name="lucide:circle-help" class="w-4 h-4 text-horror-red" />
-          What are you stuck on?
-        </h2>
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
-          {problemEntries.map((entry) => (
-            <a
-              href={entry.href}
-              class="group rounded-xl border border-horror-border bg-horror-surface/80 backdrop-blur-sm p-4 sm:p-5 hover:border-horror-red/60 hover:bg-horror-surface transition-colors"
-            >
-              <div class="flex items-center gap-2 mb-2">
-                <Icon name={entry.icon} class="w-5 h-5 text-horror-red flex-shrink-0" />
-                <span class="font-bold text-horror-text text-sm sm:text-base leading-tight">{entry.label}</span>
-              </div>
-              <p class="text-xs sm:text-sm text-horror-text-secondary leading-relaxed">{entry.detail}</p>
-            </a>
-          ))}
-        </div>
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-horror-text leading-[1.1] mb-5 max-w-4xl">
+        Resident Evil Requiem Puzzle Solutions <span class="text-horror-red">&amp; Quick Answers</span>
+      </h1>
+      <p class="text-base sm:text-xl text-horror-text-secondary max-w-2xl mb-8">
+        Find what you're stuck on below — every entry prints its answer in one line and links straight to the page that proves it.
+      </p>
+
+      <!-- Lookup tool: answers are listed below it, never behind it -->
+      <div class="max-w-xl">
+        <label for="puzzle-filter" class="block text-sm font-semibold text-horror-text mb-2">Filter the puzzle quick answers</label>
+        <input
+          id="puzzle-filter"
+          type="search"
+          autocomplete="off"
+          aria-controls="puzzle-quick-list"
+          placeholder="Try “quartz”, “safe”, or “blood”"
+          class="w-full rounded-lg border border-horror-border bg-horror-surface px-4 py-3 text-base text-horror-text placeholder:text-horror-text-muted focus:border-horror-red focus:outline-none"
+        />
+        <p class="mt-2 text-xs text-horror-text-muted">The answers stay listed below — the filter only narrows them.</p>
       </div>
     </div>
   </section>
 
-  <!-- Puzzle Solutions: the core problem pages -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
-      <div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-horror-text mb-3">Puzzle Solutions</h2>
-        <p class="text-horror-text-secondary max-w-2xl">
-          Exact codes, locations, required items, and rewards — verified against multiple published guides.
-        </p>
-      </div>
+  <!-- 1. One sentence on what this site can look up -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
+    <h2 class="text-xl sm:text-2xl font-bold text-horror-text mb-3">What can you look up here?</h2>
+    <p class="text-horror-text-secondary max-w-3xl leading-relaxed">
+      Requiem Guide is a lookup library for Resident Evil Requiem: exact puzzle codes, boss counters, weapon and item entries, and the characters and places behind the story.
+    </p>
+  </section>
+
+  <!-- 2. Puzzle quick answers: entry link + one-line answer -->
+  <section id="puzzle-quick" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+      <h2 class="text-2xl sm:text-3xl font-bold text-horror-text flex items-center gap-3">
+        <Icon name="lucide:puzzle" class="w-6 h-6 text-horror-red flex-shrink-0" />
+        Puzzle quick answers — entry link + one-line code
+      </h2>
       <a href="/puzzles" class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-lg border border-horror-border text-horror-text font-medium hover:border-horror-red hover:text-horror-red transition-colors">
-        All puzzle solutions
+        Open the full puzzle library
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 12h14" />
           <path d="m12 5 7 7-7 7" />
@@ -200,17 +197,120 @@ const faqs = [
       </a>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-      {latestPuzzles.map((puzzle) => (
-        <GuideCard
-          href={`/puzzles/${puzzle.slug}`}
-          title={puzzle.data.title}
-          category="Puzzle"
-          description={puzzle.data.description || `Solution for ${puzzle.data.title}`}
-          image={puzzle.data.image || '/images/requiem_survival_guide_homepage_026.jpg'}
-        />
+    <ol id="puzzle-quick-list" class="space-y-3">
+      {puzzleQuick.map((puzzle) => (
+        <li
+          data-search={`${puzzle.title} ${puzzle.answer} ${puzzle.tags}`.toLowerCase()}
+          class="rounded-xl border border-horror-border bg-horror-surface/60 p-4"
+        >
+          <a href={puzzle.href} class="font-bold text-horror-text hover:text-horror-red transition-colors">
+            {puzzle.title}
+          </a>
+          <p class="mt-1.5 text-sm text-horror-text-secondary leading-relaxed">{puzzle.answer}</p>
+        </li>
       ))}
+    </ol>
+    <p id="puzzle-filter-empty" class="hidden mt-4 text-sm text-horror-text-secondary">
+      No quick answer matches that filter. Clear the search box, or open the
+      <a href="/puzzles" class="text-horror-red hover:underline">full puzzle library</a>.
+    </p>
+  </section>
+
+  <!-- 3. Boss quick answers: entry link + one-line answer -->
+  <section class="border-y border-horror-border bg-horror-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-horror-text flex items-center gap-3">
+          <Icon name="lucide:skull" class="w-6 h-6 text-horror-red flex-shrink-0" />
+          Boss fight quick answers — entry link + one-line counter
+        </h2>
+        <a href="/bosses" class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-lg border border-horror-border text-horror-text font-medium hover:border-horror-red hover:text-horror-red transition-colors">
+          All boss guides
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <ol class="space-y-3">
+        {bossQuick.map((boss) => (
+          <li class="rounded-xl border border-horror-border bg-horror-bg p-4">
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <a href={boss.href} class="font-bold text-horror-text hover:text-horror-red transition-colors">
+                {boss.title}
+              </a>
+              <span class="text-xs font-semibold uppercase tracking-wide text-horror-text-muted">{boss.where}</span>
+            </div>
+            <p class="mt-1.5 text-sm text-horror-text-secondary leading-relaxed">{boss.answer}</p>
+          </li>
+        ))}
+      </ol>
     </div>
+  </section>
+
+  <!-- 4. Weapons & items: entries -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <h2 class="text-2xl sm:text-3xl font-bold text-horror-text mb-3">Weapons &amp; items — quick entries</h2>
+    <p class="text-horror-text-secondary max-w-2xl mb-6 sm:mb-8">
+      Loadout questions jump straight to the databases: what each weapon fires, where it spawns, and what each item unlocks.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+      <HubCard
+        href="/weapons"
+        title="Weapons database"
+        description="Stats, ammo type, locations, and upgrade paths for every documented weapon."
+        icon="lucide:crosshair"
+        image="/images/requiem_survival_guide_weapons_database_058.jpg"
+      />
+      <HubCard
+        href="/items"
+        title="Items database"
+        description="Key items, healing, and resources — what each one unlocks and where it spawns."
+        icon="lucide:box"
+        image="/images/item_east-wing-key.jpg"
+      />
+    </div>
+  </section>
+
+  <!-- 5. Characters & places: entries -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14">
+    <h2 class="text-2xl sm:text-3xl font-bold text-horror-text mb-3">Characters &amp; places — entry points</h2>
+    <p class="text-horror-text-secondary max-w-2xl mb-6 sm:mb-8">
+      Who is who and where everything happens: character profiles, the chapter-by-chapter route, and the story behind the endings.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <HubCard
+        href="/characters"
+        title="Characters"
+        description="Grace, Leon, and Emily — profiles, roles, and relationships."
+        icon="lucide:users"
+        image="/images/requiem_survival_guide_grace_ashcroft_profile_017.jpg"
+      />
+      <HubCard
+        href="/walkthrough"
+        title="Places & routes"
+        description="Chapter-by-chapter locations, objectives, and missables."
+        icon="lucide:map"
+        image="/images/requiem_survival_guide_homepage_024.jpg"
+      />
+      <HubCard
+        href="/story/endings"
+        title="Story & endings"
+        description="The final choice at the ARK and both endings explained."
+        icon="lucide:film"
+        image="/images/requiem_survival_guide_ending_explained_010.jpg"
+      />
+    </div>
+  </section>
+
+  <!-- 6. FAQ: three questions -->
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <h2 class="text-2xl sm:text-3xl font-bold text-horror-text mb-3">Three questions, three quick answers</h2>
+    <p class="text-horror-text-secondary mb-6 sm:mb-8">
+      The basics of using this guide — the quick-answer lists above cover the rest.
+    </p>
+    <FAQAccordion faqs={faqs} />
   </section>
 
   <!-- Walkthrough: context, not the main product -->
@@ -266,93 +366,6 @@ const faqs = [
     </div>
   </section>
 
-  <!-- Boss Guides -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
-      <div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-horror-text mb-3">Boss Guides</h2>
-        <p class="text-horror-text-secondary max-w-2xl">
-          Weaknesses, attack patterns, and what to bring for every boss encounter.
-        </p>
-      </div>
-      <a href="/bosses" class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-lg border border-horror-border text-horror-text font-medium hover:border-horror-red hover:text-horror-red transition-colors">
-        All bosses
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14" />
-          <path d="m12 5 7 7-7 7" />
-        </svg>
-      </a>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-      {latestBosses.map((boss) => (
-        <GuideCard
-          href={`/bosses/${boss.slug}`}
-          title={boss.data.title}
-          category="Boss"
-          description={boss.data.description || `How to beat ${boss.data.title}`}
-          image={boss.data.image || '/images/requiem_survival_guide_homepage_027.jpg'}
-          variant="boss"
-        />
-      ))}
-    </div>
-  </section>
-
-  <!-- Reference hubs (demoted) -->
-  <section class="border-y border-horror-border bg-horror-surface">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      <div class="mb-8 sm:mb-10">
-        <h2 class="text-2xl sm:text-3xl font-bold text-horror-text mb-3">Reference</h2>
-        <p class="text-horror-text-secondary max-w-3xl">
-          Weapons, enemies, items, and characters — supporting reference for the problem pages above.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <HubCard
-          href="/weapons"
-          title="Weapons"
-          description="Stats, locations, upgrades."
-          icon="lucide:crosshair"
-          image="/images/requiem_survival_guide_weapons_database_058.jpg"
-        />
-        <HubCard
-          href="/story/endings"
-          title="Story & Endings"
-          description="The route, the final choice, both endings."
-          icon="lucide:book-open"
-          image="/images/requiem_survival_guide_ending_explained_010.jpg"
-        />
-        <HubCard
-          href="/items"
-          title="Items"
-          description="Key items and collectibles."
-          icon="lucide:box"
-          image="/images/item_east-wing-key.jpg"
-        />
-        <HubCard
-          href="/characters"
-          title="Characters"
-          description="Profiles and story roles."
-          icon="lucide:users"
-          image="/images/requiem_survival_guide_grace_ashcroft_profile_017.jpg"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ: kept minimal, only guide-usage questions -->
-  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-    <div class="mb-8 sm:mb-10">
-      <h2 class="text-2xl sm:text-3xl font-bold text-horror-text mb-3">Frequently Asked Questions</h2>
-      <p class="text-horror-text-secondary">
-        Quick answers about getting unstuck in Resident Evil Requiem.
-      </p>
-    </div>
-
-    <FAQAccordion faqs={faqs} />
-  </section>
-
   <!-- Final CTA -->
   <section class="border-y border-horror-border bg-horror-surface">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center">
@@ -373,4 +386,25 @@ const faqs = [
       </a>
     </div>
   </section>
+
+  <script>
+    const filterInput = document.getElementById('puzzle-filter') as HTMLInputElement | null;
+    const quickList = document.getElementById('puzzle-quick-list') as HTMLElement | null;
+    const emptyMessage = document.getElementById('puzzle-filter-empty');
+
+    if (filterInput && quickList) {
+      const rows = Array.from(quickList.querySelectorAll('li[data-search]')) as HTMLElement[];
+      filterInput.addEventListener('input', () => {
+        const query = filterInput.value.trim().toLowerCase();
+        let matches = 0;
+        for (const row of rows) {
+          const hit = query === '' || (row.getAttribute('data-search') || '').includes(query);
+          row.classList.toggle('hidden', !hit);
+          if (hit) matches += 1;
+        }
+        quickList.classList.toggle('hidden', matches === 0);
+        if (emptyMessage) emptyMessage.classList.toggle('hidden', matches !== 0);
+      });
+    }
+  </script>
 </MainLayout>
