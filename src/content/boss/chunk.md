@@ -37,7 +37,7 @@ updated: 2026-09-18
 verification: "corroborated"
 ---
 
-**Chunk** is a mutated boss fought twice in *Resident Evil Requiem*: an **optional encounter for Grace in the East Wing**, and **Leon's fight in the Attic**.
+**Chunk** is a mutated boss fought twice in *Resident Evil Requiem*: an **optional encounter for [grace](/characters/grace-ashcroft) in the East Wing**, and **Leon's fight in the Attic**.
 
 ## Chunk Overview
 
