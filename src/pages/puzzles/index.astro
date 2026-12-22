@@ -41,6 +41,10 @@ const categories = Object.entries(typeLabels).map(([key, label]) => ({
   keywords: typeKeywords[key],
 }));
 
+// The symbol category page was merged into this hub and /puzzles/symbol now 301s here,
+// so symbol puzzles get a dedicated section below instead of a category card.
+const categoryCards = categories.filter((c) => c.count > 0 && c.slug !== 'symbol');
+
 const totalPuzzles = puzzles.length;
 const totalRewards = puzzles.filter((p) => p.data.reward).length;
 const totalLocations = new Set(puzzles.map((p) => p.data.location)).size;
@@ -105,7 +109,7 @@ const keywords = [
       </div>
       <div class="p-4 rounded-xl border border-horror-border bg-horror-surface/50">
         <div class="text-xs text-horror-text-muted uppercase font-semibold mb-1">Categories</div>
-        <div class="text-2xl font-bold text-horror-text">{categories.filter((c) => c.count > 0).length}</div>
+        <div class="text-2xl font-bold text-horror-text">{categoryCards.length}</div>
       </div>
       <div class="p-4 rounded-xl border border-horror-border bg-horror-surface/50">
         <div class="text-xs text-horror-text-muted uppercase font-semibold mb-1">With Rewards</div>
@@ -133,7 +137,7 @@ const keywords = [
       <h2 class="text-2xl font-bold text-horror-text mb-4">Puzzle Categories</h2>
       
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {categories.filter((c) => c.count > 0).map((cat) => (
+        {categoryCards.map((cat) => (
           <a
             href={`/puzzles/${cat.slug}`}
             class="group p-5 rounded-xl border border-horror-border bg-horror-surface/50 hover:bg-horror-surface hover:border-horror-red/50 transition-all"
@@ -149,6 +153,43 @@ const keywords = [
             </div>
           </a>
         ))}
+      </div>
+    </section>
+
+    <!-- Symbol Puzzles: content merged from the former /puzzles/symbol category page (now 301 to /puzzles) -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-horror-text mb-4">Symbol Puzzles: Moon, Sun and Star Quartz Boxes</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-6">
+        The Quartz Box symbol puzzles in Resident Evil Requiem are the Moon, Sun, and Star Quartz boxes hidden in the Care Center offices in Chapter 3. Each box hides one Quartz piece — solve all three, then insert them into the <a href="/puzzles/central-hall-quartz" class="text-horror-red font-semibold hover:underline">Central Hall Quartz Mechanism</a> to open the Courtyard and escape the Care Center.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a
+          href="/puzzles/moon-quartz-box"
+          class="group p-5 rounded-xl border border-horror-border bg-horror-surface/50 hover:bg-horror-surface hover:border-horror-red/50 transition-all"
+        >
+          <div class="font-bold text-horror-text group-hover:text-horror-red transition-colors">Moon Quartz Puzzle Box</div>
+          <div class="text-xs text-horror-text-muted mt-1">Chairman's Office, West Wing 2F · Easy</div>
+          <div class="mt-3 text-sm font-mono font-semibold text-horror-green">Moon → Sun → Star → Moon</div>
+          <div class="mt-2 text-xs text-horror-text-secondary">Use the Pencil from the Chairman's desk to reveal the code.</div>
+        </a>
+        <a
+          href="/puzzles/sun-quartz-box"
+          class="group p-5 rounded-xl border border-horror-border bg-horror-surface/50 hover:bg-horror-surface hover:border-horror-red/50 transition-all"
+        >
+          <div class="font-bold text-horror-text group-hover:text-horror-red transition-colors">Sun Quartz Puzzle Box</div>
+          <div class="text-xs text-horror-text-muted mt-1">Lead Researcher's Office, East Wing 2F · Medium</div>
+          <div class="mt-3 text-sm font-mono font-semibold text-horror-green">Star → Sun → Moon → Sun</div>
+          <div class="mt-2 text-xs text-horror-text-secondary">Single-use Corrosive from the Conference Room melts the padlock.</div>
+        </a>
+        <a
+          href="/puzzles/star-quartz-box"
+          class="group p-5 rounded-xl border border-horror-border bg-horror-surface/50 hover:bg-horror-surface hover:border-horror-red/50 transition-all"
+        >
+          <div class="font-bold text-horror-text group-hover:text-horror-red transition-colors">Star Quartz Puzzle Box</div>
+          <div class="text-xs text-horror-text-muted mt-1">Security Manager's Office, Isolation Ward · Medium</div>
+          <div class="mt-3 text-sm font-mono font-semibold text-horror-green">Star → Star → Moon → Sun</div>
+          <div class="mt-2 text-xs text-horror-text-secondary">The code is Braille — bring Emily and the Level 2/3 ID Wristbands.</div>
+        </a>
       </div>
     </section>
 

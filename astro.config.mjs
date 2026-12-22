@@ -25,10 +25,15 @@ function rehypeLazyImages() {
 export default defineConfig({
   site: 'https://requiemguide.com',
   output: 'static',
+  // /puzzles/symbol was merged into the /puzzles hub. Astro applies a 301 redirect
+  // (meta-refresh page + dist/_redirects, which Cloudflare Pages serves as a real 301).
+  redirects: {
+    '/puzzles/symbol': '/puzzles',
+  },
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/search'),
+      filter: (page) => !page.includes('/search') && page !== 'https://requiemguide.com/puzzles/symbol',
       changefreq: 'weekly',
       lastmod: new Date(),
       priority: 0.7,
