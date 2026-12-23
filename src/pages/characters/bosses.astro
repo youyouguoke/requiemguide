@@ -1,0 +1,5 @@
+---
+// Explicit route takes precedence over characters/[slug].astro for slug=bosses,
+// so no standalone /characters/bosses content page is generated.
+return Astro.redirect('/bosses/', 301);
+---
