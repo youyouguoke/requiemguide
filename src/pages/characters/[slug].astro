@@ -11,12 +11,11 @@ const roleTypeLabels: Record<string, string> = {
   playable: 'Playable Characters',
   supporting: 'Supporting Characters',
   antagonist: 'Antagonists',
-  boss: 'Boss Characters',
 };
 
 export async function getStaticPaths() {
   const characters = await getCollection('character');
-  const roles = ['main', 'playable', 'supporting', 'antagonist', 'bosses'];
+  const roles = ['main', 'playable', 'supporting', 'antagonist'];
   const paths: Array<{ params: { slug: string }; props: { character?: CollectionEntry<'character'>; role?: string } }> = [];
 
   characters.forEach((character) => {
@@ -24,7 +23,7 @@ export async function getStaticPaths() {
   });
 
   roles.forEach((roleSlug) => {
-    const role = roleSlug === 'bosses' ? 'boss' : roleSlug;
+    const role = roleSlug;
     paths.push({ params: { slug: roleSlug }, props: { role } });
   });
 
@@ -69,7 +68,7 @@ let relatedGuides: any[] = [];
 
 if (role) {
   isRolePage = true;
-  roleSlug = role === 'boss' ? 'bosses' : role;
+  roleSlug = role;
   roleLabel = roleTypeLabels[role];
   filteredCharacters = allCharacters.filter((c) => c.data.roleType === role);
 
