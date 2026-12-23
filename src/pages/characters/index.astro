@@ -20,15 +20,17 @@ const roleTypeLabels: Record<string, string> = {
   playable: 'Playable Characters',
   supporting: 'Supporting Characters',
   antagonist: 'Antagonists',
-  boss: 'Boss Characters',
+  boss: 'Bosses',
 };
 
-const roleTypeSlugs: Record<string, string> = {
-  main: 'main',
-  playable: 'playable',
-  supporting: 'supporting',
-  antagonist: 'antagonist',
-  boss: 'bosses',
+// /characters/bosses was merged into /bosses (301 redirect in public/_redirects).
+// Boss browsing now links to the boss hub instead of a characters sub-page.
+const roleTypeHrefs: Record<string, string> = {
+  main: '/characters/main',
+  playable: '/characters/playable',
+  supporting: '/characters/supporting',
+  antagonist: '/characters/antagonist',
+  boss: '/bosses',
 };
 
 const roleTypes = [...new Set(characters.map((c) => c.data.roleType).filter((roleType): roleType is string => Boolean(roleType)))];
@@ -176,7 +178,7 @@ const faqSchema = {
         </li>
         <li class="flex items-start gap-3">
           <span class="w-2 h-2 rounded-full bg-horror-red mt-2 flex-shrink-0"></span>
-          <span><strong class="text-horror-text">Victor Gideon</strong> — the antagonist whose plan drives the outbreak (boss encounters only, no character page yet)</span>
+          <span><strong class="text-horror-text">Victor Gideon</strong> — the antagonist whose plan drives the outbreak (<a href="/bosses" class="text-horror-red hover:underline">boss encounters covered in the Boss Guides</a>)</span>
         </li>
       </ul>
     </section>
@@ -188,11 +190,11 @@ const faqSchema = {
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {roleTypes.map((roleType) => (
           <a
-            href={`/characters/${roleTypeSlugs[roleType]}`}
+            href={roleTypeHrefs[roleType]}
             class="group p-5 rounded-xl border border-horror-border bg-horror-surface/50 hover:bg-horror-surface hover:border-horror-red/50 transition-all"
           >
             <div class="font-bold text-horror-text group-hover:text-horror-red transition-colors mb-1">{roleTypeLabels[roleType]}</div>
-            <div class="text-sm text-horror-text-secondary">Browse all {roleTypeLabels[roleType].toLowerCase()}</div>
+            <div class="text-sm text-horror-text-secondary">{roleType === 'boss' ? 'Browse every boss guide and encounter' : `Browse all ${roleTypeLabels[roleType].toLowerCase()}`}</div>
           </a>
         ))}
       </div>

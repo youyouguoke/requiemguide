@@ -40,6 +40,40 @@ const itemListSchema = {
   })),
 };
 
+// Merged from the former /characters/bosses surface: which character faces each boss.
+const bossCharacterTies = [
+  {
+    boss: 'The Girl (Shadow Ghost)',
+    character: 'Grace Ashcroft',
+    href: '/bosses/shadow-ghost',
+    detail: 'Stalking encounters through the dark Care Center corridors and the main battle at the Water Treatment Plant late in Grace\'s campaign. Light, not gunfire, is the real weapon.',
+  },
+  {
+    boss: 'Blister Borne',
+    character: 'Leon S. Kennedy',
+    href: '/bosses/blister-borne',
+    detail: 'Leon\'s Chapter 2 fight in the Care Center chapel courtyard. Pop the orange cysts to stagger it; it later recurs as a field enemy in the East Raccoon City Sewage Facility.',
+  },
+  {
+    boss: 'Chunk',
+    character: 'Grace & Leon',
+    href: '/bosses/chunk',
+    detail: 'Two encounters: an optional fight for Grace in the East Wing and Leon\'s mandatory fight in the Care Center Attic. The MSBG 500 shotgun handles both.',
+  },
+  {
+    boss: 'Titan Spinner',
+    character: 'Leon S. Kennedy',
+    href: '/bosses/titan-spinner',
+    detail: 'Giant spider boss in a ruined building in East Raccoon City during Leon\'s campaign. Hit the orange cluster on its abdomen — the carapace shrugs off everything else.',
+  },
+  {
+    boss: 'Emily (Transformed)',
+    character: 'Grace & Leon',
+    href: '/bosses/emily-transformed',
+    detail: 'Scripted story beat after the helicopter crash at the Water Treatment Plant: Emily mutates and attacks Grace, and Leon shoots her non-fatally. Not caused by earlier choices.',
+  },
+];
+
 const faqs = [
   {
     question: 'How many bosses are in Resident Evil Requiem?',
@@ -57,6 +91,10 @@ const faqs = [
     question: 'What weapons should I use against bosses?',
     answer: 'Shotguns are ideal for Chunk and Blister Borne, high-penetration rifles like the Requiem work best against Titan Spinner and Emily, and the flashlight is essential for the Shadow Ghost encounter.',
   },
+  {
+    question: 'Which characters fight the bosses in Resident Evil Requiem?',
+    answer: 'Grace Ashcroft faces the Shadow Ghost and an optional Chunk encounter in the East Wing, while Leon S. Kennedy fights Blister Borne, Chunk in the Attic, and the Titan Spinner. The Emily (Transformed) fight is a scripted story beat after the helicopter crash, and Victor Gideon is the mutated final boss in a two-phase battle.',
+  },
 ];
 
 const faqSchema = {
@@ -73,6 +111,7 @@ const keywords = [
   'resident evil requiem bosses',
   'resident evil requiem boss guide',
   'resident evil requiem boss list',
+  'resident evil requiem boss characters',
   'resident evil requiem boss weakness',
   'how to beat resident evil requiem bosses',
   'resident evil requiem all bosses',
@@ -167,6 +206,28 @@ const keywords = [
               {boss.data.location} · {boss.data.weakness ? `Weakness: ${boss.data.weakness}` : ''}
             </div>
           </GuideCard>
+        ))}
+      </div>
+    </section>
+
+    <!-- Bosses & Characters (merged from the former /characters/bosses surface) -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-horror-text mb-4">Bosses and Their Characters</h2>
+
+      <p class="text-horror-text-secondary leading-relaxed mb-4">
+        Every major boss encounter is tied to the character who fights it. Grace Ashcroft faces the Shadow Ghost and can skip her optional Chunk fight, while Leon S. Kennedy carries the heavy fights: Blister Borne, the Attic Chunk, and the Titan Spinner. Victor Gideon, the antagonist driving the outbreak, returns as the mutated final boss in a two-phase fight — his encounters are covered here rather than on a character page.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {bossCharacterTies.map((tie) => (
+          <a
+            href={tie.href}
+            class="group p-5 rounded-xl border border-horror-border bg-horror-surface/50 hover:bg-horror-surface hover:border-horror-red/50 transition-all"
+          >
+            <div class="font-bold text-horror-text group-hover:text-horror-red transition-colors mb-1">{tie.boss}</div>
+            <div class="text-xs font-semibold text-horror-red uppercase tracking-wide mb-2">{tie.character}</div>
+            <p class="text-sm text-horror-text-secondary">{tie.detail}</p>
+          </a>
         ))}
       </div>
     </section>
