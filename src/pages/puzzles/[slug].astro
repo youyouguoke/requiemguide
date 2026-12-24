@@ -30,8 +30,15 @@ const relatedPuzzles = allPuzzles
   .filter((p) => p.slug !== puzzle.slug && (puzzle.data.related?.includes(p.slug) || p.data.location === puzzle.data.location))
   .slice(0, 3);
 
-const pageTitle = `${puzzle.data.title} | Resident Evil Requiem`;
-const pageDescription = `Need the ${puzzle.data.title.replace(/ Solution$/, '')} in Resident Evil Requiem? Find the location, required item, exact code, and what to do next.`;
+const seoOverrides: Record<string, { title: string; description: string }> = {
+  'safe-codes': {
+    title: 'All Safe Codes in Resident Evil Requiem (Normal & Insanity)',
+    description: 'Every safe in Resident Evil Requiem: all 5 dial codes for Normal and Insanity, locations, clue notes and rewards. Bar & Lounge: 10L-80R-30L.',
+  },
+};
+const override = seoOverrides[puzzle.slug];
+const pageTitle = override ? override.title : `${puzzle.data.title} | Resident Evil Requiem`;
+const pageDescription = override ? override.description : `Need the ${puzzle.data.title.replace(/ Solution$/, '')} in Resident Evil Requiem? Find the location, required item, exact code, and what to do next.`;
 
 const breadcrumbItems = [
   { label: 'Puzzles', href: '/puzzles' },
