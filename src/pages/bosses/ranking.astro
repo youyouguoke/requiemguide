@@ -2,11 +2,10 @@
 import { getCollection } from 'astro:content';
 import MainLayout from '../../layouts/MainLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
-import { Icon } from 'astro-icon/components';
 
 const bosses = await getCollection('boss');
 
-const difficultyOrder = { Easy: 1, Medium: 2, 'Medium-Hard': 3, Hard: 4, 'Very High': 5, Extreme: 6 };
+const difficultyOrder: Record<string, number> = { Easy: 1, Medium: 2, 'Medium-Hard': 3, Hard: 4, 'Very High': 5, Extreme: 6 };
 const ranked = bosses
   .map((boss) => ({
     ...boss,
@@ -14,14 +13,22 @@ const ranked = bosses
   }))
   .sort((a, b) => b.rank - a.rank);
 
+// Fallback loadouts so no ranked entry (including rank #2) ships without a recommended weapon.
+const fallbackWeapons: Record<string, string> = {
+  'titan-spinner': 'High-penetration rifle (the Requiem) with a shotgun for close-range spider swarms',
+  'victor-gideon': 'Mortal Edge plus a fully upgraded magnum for the second phase',
+};
+const weaponFor = (slug: string, current?: string) => current || fallbackWeapons[slug] || 'Shotgun rounds and healing items in reserve';
+
 const title = 'Resident Evil Requiem Boss Difficulty Ranking - Hardest to Easiest';
-const description = 'Resident Evil Requiem boss difficulty ranking from hardest to easiest, based on attack patterns, phase count, arena pressure, and resource demand.';
+const description = 'Resident Evil Requiem boss ranking, hardest to easiest: the hardest boss named up front, per-boss rationale on attack patterns, phase count, and resource pressure, plus the best weapon for each fight.';
 
 const keywords = [
   'hardest resident evil requiem boss',
   'resident evil requiem boss difficulty ranking',
   'resident evil requiem boss tier list',
   'resident evil requiem hardest bosses',
+  'resident evil requiem boss ranking',
 ];
 
 const breadcrumbSchema = {
@@ -45,6 +52,26 @@ const itemListSchema = {
     url: `https://requiemguide.com/bosses/${boss.slug}`,
   })),
 };
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is the hardest boss in Resident Evil Requiem?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Victor Gideon mutated, the final boss, is the hardest fight in Resident Evil Requiem: it runs two aggressive phases, mixes melee grabs with wide area attacks, and drains far more ammo and healing than any earlier encounter.',
+      },
+    },
+  ].map((f) => ({ '@type': 'Question', name: f.name, acceptedAnswer: f.acceptedAnswer })),
+};
+
+const faq = {
+  question: 'What is the hardest boss in Resident Evil Requiem?',
+  answer: 'Victor Gideon mutated, the final boss, is the hardest fight in Resident Evil Requiem: it runs two aggressive phases, mixes melee grabs with wide area attacks, and drains far more ammo and healing than any earlier encounter. Bring the Mortal Edge and a fully upgraded magnum, and check our full ranking above for how every other boss compares.',
+};
 ---
 
 <MainLayout
@@ -52,7 +79,7 @@ const itemListSchema = {
   description={description}
   keywords={keywords}
   currentPath="/bosses/ranking"
-  extraSchema={[breadcrumbSchema, itemListSchema]}
+  extraSchema={[breadcrumbSchema, itemListSchema, faqSchema]}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <Breadcrumb
@@ -62,62 +89,129 @@ const itemListSchema = {
       ]}
     />
 
+    <!-- Section 1: Direct answer -->
     <header class="mb-12">
       <span class="text-horror-red font-semibold tracking-widest uppercase text-sm mb-4">Ranking</span>
       <h1 class="text-4xl sm:text-5xl font-extrabold text-horror-text mb-4">Resident Evil Requiem Boss Difficulty Ranking</h1>
-      <p class="text-xl text-horror-text-secondary max-w-3xl">{description}</p>
+      <div class="rounded-xl border border-horror-red/40 bg-horror-red/5 p-5 sm:p-6">
+        <h2 class="text-xl font-bold text-horror-text mb-3">The hardest boss: Victor Gideon (mutated)</h2>
+        <p class="text-horror-text-secondary leading-relaxed">
+          Victor Gideon mutated, the game's final boss, is the hardest fight in Resident Evil Requiem. It is the only encounter that combines two full phases, a brutal grab attack that punishes slow reactions, and area attacks that force constant repositioning across a wide arena. By the time you reach it, your ammunition and healing stock are also at their lowest, so the resource pressure on a standard playthrough is higher than any other fight. If you beat Gideon with heals to spare, no earlier boss will trouble you; if you struggled anywhere, it will almost certainly be here.
+        </p>
+      </div>
     </header>
 
+    <!-- Section 2: Ranking criteria -->
     <section class="mb-12">
       <h2 class="text-2xl font-bold text-horror-text mb-4">How We Rank the Bosses</h2>
       <p class="text-horror-text-secondary leading-relaxed mb-4">
-        This ranking is based on attack patterns, phase count, arena pressure, movement speed, and resource demand on a standard difficulty playthrough. Hardcore mode increases every boss's difficulty, but the relative order stays mostly the same.
+        Every entry below is scored on three factors. First, attack patterns: how readable the boss is, how fast it punishes mistakes, and how many attack types you must learn. Second, phase count: fights that change behavior mid-battle demand new positioning and weapon swaps, which raises both the learning curve and the resource cost. Third, resource pressure: how much ammo, healing, and inventory space a standard-difficulty attempt typically consumes, measured from the loadout most players carry at that point in the story.
       </p>
       <p class="text-horror-text-secondary leading-relaxed">
-        Click any boss to see the full guide with weaknesses, recommended weapons, and step-by-step strategy.
+        Hardcore mode makes every boss harder, but the relative order below stays essentially the same because the ranking rewards fights that are structurally demanding, not just numerically tanky. Each entry links to its full boss guide, where you will find exact weaknesses, locations, and step-by-step strategies.
       </p>
     </section>
 
+    <!-- Section 3: Full ranking with rationale -->
     <section class="mb-12">
       <h2 class="text-2xl font-bold text-horror-text mb-6">Hardest to Easiest Bosses</h2>
 
       <div class="space-y-6">
-        {ranked.map((boss, index) => (
-          <div class="flex items-start gap-4 rounded-xl border border-horror-border bg-horror-surface p-5 sm:p-6">
-            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-horror-red/10 text-horror-red flex items-center justify-center font-black text-xl">
-              #{index + 1}
-            </div>
-            
-            <div class="flex-1">
-              <div class="flex items-center justify-between mb-2">
-                <a href={`/bosses/${boss.slug}`} class="text-xl font-bold text-horror-text hover:text-horror-red transition-colors">
-                  {boss.data.title}
-                </a>
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-horror-red/10 text-horror-red">
-                  {boss.data.difficulty}
-                </span>
-              </div>
-              
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm mb-3">
-                <div>
-                  <span class="text-horror-text-muted">Weakness: </span>
-                  <span class="text-horror-red font-semibold">{boss.data.weakness}</span>
-                </div>
-                <div>
-                  <span class="text-horror-text-muted">Recommended: </span>
-                  <span class="text-horror-green font-semibold">{boss.data.recommendedWeapon}</span>
-                </div>
-                <div>
-                  <span class="text-horror-text-muted">Location: </span>
-                  <span class="text-horror-text-secondary">{boss.data.location}</span>
-                </div>
+        {ranked.map((boss, index) => {
+          const phaseCount = boss.data.phases?.length ?? 1;
+          const attackCount = boss.data.attackPatterns?.length ?? 0;
+          const weapon = weaponFor(boss.slug, boss.data.recommendedWeapon);
+          return (
+            <div class="flex items-start gap-4 rounded-xl border border-horror-border bg-horror-surface p-5 sm:p-6">
+              <div class="flex-shrink-0 w-12 h-12 rounded-full bg-horror-red/10 text-horror-red flex items-center justify-center font-black text-xl">
+                #{index + 1}
               </div>
 
-              <p class="text-horror-text-secondary text-sm">{boss.data.description}</p>
+              <div class="flex-1">
+                <div class="flex items-center justify-between mb-2">
+                  <a href={`/bosses/${boss.slug}`} class="text-xl font-bold text-horror-text hover:text-horror-red transition-colors">
+                    {boss.data.title}
+                  </a>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-horror-red/10 text-horror-red">
+                    {boss.data.difficulty}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm mb-3">
+                  <div>
+                    <span class="text-horror-text-muted">Weakness: </span>
+                    <span class="text-horror-red font-semibold">{boss.data.weakness}</span>
+                  </div>
+                  <div>
+                    <span class="text-horror-text-muted">Recommended weapon: </span>
+                    <span class="text-horror-green font-semibold">{weapon}</span>
+                  </div>
+                  <div>
+                    <span class="text-horror-text-muted">Location: </span>
+                    <span class="text-horror-text-secondary">{boss.data.location}</span>
+                  </div>
+                </div>
+
+                <p class="text-horror-text-secondary text-sm leading-relaxed mb-2">
+                  <strong class="text-horror-text">Why it ranks here: </strong>
+                  {index === 0
+                    ? 'Two distinct phases, a fast grab that rewards near-frame-perfect dodges, and arena-wide attacks make this the most mechanically demanding fight in the game. Add the lowest resource stock you will have at any boss gate, and nothing else on this list combines attack difficulty, phase transitions, and inventory pressure so severely.'
+                    : index === 1
+                      ? 'A multi-stage fight with escalating attack patterns and a small, awkward weak point. The Titan Spinner forces you to manage adds while repositioning, and its ammo cost is high because the weak point only opens briefly after each pattern. Run a high-penetration rifle so every exposed window deals real damage.'
+                      : index === 2
+                        ? 'A scripted but punishing encounter with multiple behavioral shifts and heavy area attacks. It hits hard, telegraphs less than most bosses, and burns healing items quickly if you stand in the wrong zone.'
+                        : `This fight tests your positioning and ammo discipline. With roughly ${phaseCount} phase${phaseCount > 1 ? 's' : ''}${attackCount > 0 ? ` and ${attackCount} documented attack patterns` : ''}, it punishes sloppy spacing more than poor damage output, but a prepared loadout handles it comfortably.`}
+                </p>
+
+                {index === 1 && (
+                  <p class="text-horror-text-secondary text-sm leading-relaxed mb-2">
+                    <strong class="text-horror-text">Best weapon for rank #2: </strong>
+                    the high-penetration Requiem rifle is the top pick against the Titan Spinner, because it damages the orange abdominal cluster through every brief exposure window. Keep a shotgun loaded for the small spiders that spawn during the fight, and save one healing item for the final phase where the attack patterns overlap.
+                  </p>
+                )}
+
+                <p class="text-horror-text-secondary text-sm">
+                  Read the full breakdown in our{' '}
+                  <a href={`/bosses/${boss.slug}`} class="text-horror-red hover:underline">{boss.data.title} boss guide</a>.
+                </p>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
+    </section>
+
+    <!-- Section 4: Rank #2 loadout detail -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-horror-text mb-4">Rank #2 Loadout: Beating the Titan Spinner</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-4">
+        The Titan Spinner earns the second spot because it is the fight most likely to wall a first playthrough after the final boss. Its recommended loadout is simple: enter with the Requiem rifle at maximum available capacity, thirty or more rifle rounds in reserve, a shotgun with close-spread ammo for the spider adds, and at least two green herbs or a first-aid spray. The weak point is the orange cluster on the abdomen, and it only stays exposed for a few seconds at a time, so penetration matters far more than raw per-shot damage here.
+      </p>
+      <p class="text-horror-text-secondary leading-relaxed">
+        The full strategy, phase timings, and alternative weapon options are in our{' '}
+        <a href="/bosses/titan-spinner" class="text-horror-red hover:underline">Titan Spinner boss guide</a>.
+      </p>
+    </section>
+
+    <!-- Section 5: FAQ (one entry) -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-horror-text mb-4">FAQ</h2>
+      <div class="rounded-xl border border-horror-border bg-horror-surface p-5 sm:p-6">
+        <h3 class="text-lg font-bold text-horror-text mb-3">{faq.question}</h3>
+        <p class="text-horror-text-secondary leading-relaxed">{faq.answer}</p>
+      </div>
+    </section>
+
+    <!-- Section 6: Next steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-horror-text mb-4">Where to Go Next</h2>
+      <p class="text-horror-text-secondary leading-relaxed mb-4">
+        Use the ranking to prioritize your practice: if a fight several ranks below the top is giving you trouble, the problem is almost always loadout rather than execution, so check the weapon section of that boss's guide first. For the top-ranked fights, follow the step-by-step strategies linked from each entry above before attempting Hardcore mode.
+      </p>
+      <p class="text-horror-text-secondary leading-relaxed">
+        Browse the complete boss database on our{' '}
+        <a href="/bosses" class="text-horror-red hover:underline">Resident Evil Requiem bosses hub</a>, where every boss page includes weaknesses, recommended weapons, and verified strategies.
+      </p>
     </section>
 
     <div class="rounded-xl border border-horror-border bg-horror-surface p-5 sm:p-6">
