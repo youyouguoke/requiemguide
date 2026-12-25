@@ -30,8 +30,12 @@ const relatedPuzzles = allPuzzles
   .filter((p) => p.slug !== puzzle.slug && (puzzle.data.related?.includes(p.slug) || p.data.location === puzzle.data.location))
   .slice(0, 3);
 
-const pageTitle = `${puzzle.data.title} | Resident Evil Requiem`;
-const pageDescription = `Need the ${puzzle.data.title.replace(/ Solution$/, '')} in Resident Evil Requiem? Find the location, required item, exact code, and what to do next.`;
+const pageTitle = puzzle.data.title.endsWith('| Resident Evil Requiem')
+  ? puzzle.data.title
+  : `${puzzle.data.title} | Resident Evil Requiem`;
+const pageDescription = puzzle.data.description
+  ? puzzle.data.description
+  : `Need the ${puzzle.data.title.replace(/ Solution$/, '')} in Resident Evil Requiem? Find the location, required item, exact code, and what to do next.`;
 
 const breadcrumbItems = [
   { label: 'Puzzles', href: '/puzzles' },
