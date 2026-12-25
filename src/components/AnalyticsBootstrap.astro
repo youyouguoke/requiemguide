@@ -1,0 +1,58 @@
+---
+import { SITE } from '../lib/config';
+---
+
+<script>
+  import { SITE } from '../lib/config';
+
+  const tags = SITE.analyticsTags;
+  const privacyMode = SITE.privacy?.analyticsMode ?? 'aggregate';
+
+  if (
+    import.meta.env.PROD &&
+    privacyMode !== 'none' &&
+    location.hostname === 'requiemguide.com' &&
+    !document.documentElement.dataset.analyticsLoaded
+  ) {
+    document.documentElement.dataset.analyticsLoaded = '1';
+
+    const add = (src, attrs = {}, defer = false) => {
+      const s = document.createElement('script');
+      s.src = src;
+      if (defer) {
+        s.defer = true;
+      } else {
+        s.async = true;
+      }
+      for (const [k, v] of Object.entries(attrs)) s.setAttribute(k, v);
+      document.head.appendChild(s);
+    };
+
+    // GA4
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', tags.ga4);
+    add('https://www.googletagmanager.com/gtag/js?id=' + tags.ga4);
+
+    // Microsoft Clarity
+    window.clarity =
+      window.clarity ||
+      function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    add('https://www.clarity.ms/tag/' + tags.clarity);
+
+    // Google Tag Manager
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    add('https://www.googletagmanager.com/gtm.js?id=' + tags.gtm);
+
+    // Cloudflare Insights beacon
+    add(
+      'https://static.cloudflareinsights.com/beacon.min.js',
+      { 'data-cf-beacon': JSON.stringify({ token: tags.cloudflare }) },
+      true
+    );
+
+    // Plausible (src read from config)
+    add(tags.plausible.src, { 'data-domain': tags.plausible.domain }, true);
+  }
+</script>

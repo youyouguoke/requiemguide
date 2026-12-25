@@ -1,6 +1,7 @@
 ---
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
+import AnalyticsBootstrap from '../components/AnalyticsBootstrap.astro';
 import { SITE } from '../lib/config';
 import '../styles/global.css';
 import '../styles/mobile.css';
@@ -140,5 +141,6 @@ const {
     </script>
     <!-- Adsterra Social Bar -->
     <script is:inline data-cfasync="false" src="https://bauval.org/14/71f272cb14e0b86456fdf18fce8a21f0"></script>
+    <AnalyticsBootstrap />
   </body>
 </html>
