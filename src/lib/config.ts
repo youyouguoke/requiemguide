@@ -17,7 +17,29 @@ export interface SiteConfig {
   url: string;
   image: string;
   twitterHandle: string;
+  privacy?: {
+    analyticsMode?: 'none' | 'aggregate' | 'session';
+  };
 }
+
+export interface AnalyticsTags {
+  ga4: string;
+  clarity: string;
+  gtm: string;
+  cloudflare: string;
+  plausible: { src: string; domain: string };
+}
+
+export const analyticsTags: AnalyticsTags = {
+  ga4: 'G-9X76Q8VJ4Q',
+  clarity: 'ztt1izaf6o',
+  gtm: 'GTM-NTGMPHB4',
+  cloudflare: '78833f83589b450aa7926bd8c85b75f4',
+  plausible: {
+    src: 'https://plausible.shipsolo.io/js/script.js',
+    domain: 'requiemguide.com',
+  },
+};
 
 export const SITE: SiteConfig = {
   name: 'Requiem Guide',
@@ -26,6 +48,7 @@ export const SITE: SiteConfig = {
   url: 'https://requiemguide.com',
   image: 'https://requiemguide.com/og-image.jpg',
   twitterHandle: '@requiemguide',
+  privacy: { analyticsMode: 'aggregate' },
 };
 
 export const NAV_LINKS = [
