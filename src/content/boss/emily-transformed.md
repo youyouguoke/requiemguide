@@ -25,7 +25,7 @@ verification: "corroborated"
 
 **Spoilers ahead.**
 
-During the helicopter escape from the Care Center, the crash kills Reed and leaves **Emily** severely injured — a fixed story beat, not a consequence of your earlier choices. Emily mutates and attacks Grace, and **Leon steps in**. This is one of the game's most emotionally charged encounters.
+During the helicopter escape from the Care Center, the crash kills Reed and leaves **Emily** severely injured — a fixed story beat, not a consequence of your earlier choices. Emily mutates and attacks Grace, and **Leon steps in**. This is one of the game's most emotionally charged encounters. For her full backstory and fate across both endings, see [emily（角色页）](/characters/emily).
 
 ## Emily (Transformed) Overview
 
