@@ -108,76 +108,90 @@ keywords: ["S&S M232", "Resident Evil Requiem M232", "best handgun Resident Evil
 updated: 2026-09-21
 ---
 
-The **S&S M232** is widely considered the best handgun for Grace in *Resident Evil Requiem*. It outperforms the starting B934 in every category and allows consistent headshot staggers once the stabilizer upgrade is installed. This guide covers the exact S&S M232 location, full stats, damage values, best upgrades, and how it compares to the B934 and Requiem magnum.
+**Short answer:** the S&S M232 is found on the counter of the **Care Center Bar and Lounge, West Wing 2F**, during **Chapter 3** of *Resident Evil Requiem*. With the Stabilizers upgrade installed it becomes Grace's best handgun: medium damage, a 9-round magazine, common 9mm ammo, and one-shot staggers on most standard enemies. Pick it up, install Stabilizers first, and retire the [B934](/weapons/b934) the moment you have it.
 
-## Why the S&S M232 Is Grace's Best Handgun
+This page is dedicated to the M232 only — its exact pickup steps, full stats and damage table, upgrade order, and how it compares to the B934 you start with. If you are looking for Leon's shotgun instead, see the [MSBG 500 guide](/weapons/msbg-500); the full arsenal lives in our [Weapons Database](/weapons).
 
-Grace starts with the B934, but the M232 is a direct replacement that makes every common encounter easier. Its combination of stability, precision, and common 9mm ammo means it can serve as your primary weapon for the rest of the campaign. The key is finding it early in Chapter 3 and installing the stabilizer upgrade as soon as possible.
+## Where to Find the M232: Chapter and Location
 
-## Where to Find the S&S M232
+The M232 is exclusive to Grace's campaign and only appears once Chapter 3 opens the West Wing of the Care Center. These steps are specific to this handgun — no other weapon shares this pickup point.
 
-The S&S M232 is located in the **Care Center Bar and Lounge** in the West Wing. You reach this area naturally during Chapter 3 while searching for Quartz pieces.
+### Step-by-Step Pickup
 
-### Step-by-Step Location
+1. **Reach Chapter 3.** Play Grace's story through the East Wing and Courtyard until the main path brings you into the West Wing of the Care Center.
+2. **Pass the broken elevator.** After the short hallway with the jammed elevator, the door to the **Bar and Lounge** unlocks as part of the main path — you cannot skip this room.
+3. **Walk to the wooden counter.** Inside the Bar and Lounge, head to the counter near the cash register on the far side of the room.
+4. **Pick up the M232.** Interact with the handgun on the counter. It is added to your inventory permanently and cannot be missed: the counter sits directly on the route of the Quartz search sequence.
 
-1. Progress through the West Wing until you reach the Care Center.
-2. Enter the Bar and Lounge after the broken elevator hallway.
-3. Look for the wooden counter near the cash register.
-4. The M232 sits on the counter and can be picked up permanently.
+Grab it as soon as you enter. The room is safe on the way in, and having the M232 before the next combat encounters in the West Wing makes the rest of Chapter 3 noticeably easier.
 
-This pickup is not missable. The counter is directly along the main path, and you will pass it during the Quartz search sequence.
-
-## S&S M232 Stats and Damage Values
+## M232 Stats and Damage Table
 
 | Stat | Value |
 | --- | --- |
+| Type | Handgun |
+| Character | Grace |
 | Magazine Capacity | 9 rounds |
 | Ammo Type | 9mm Handgun Ammo |
 | Ammo Rarity | Common |
+| Damage | Medium |
 | Effective Range | Medium |
+| Durability | Standard |
+| Reload | Faster than the B934 |
 
-The M232's stats are balanced for sustained medium-range combat. It does not hit as hard as the Requiem magnum, but its stability lets you land multiple headshots quickly without losing control.
+Damage values scale with upgrades and difficulty, but the M232's identity stays constant: medium per-shot damage with the best stability and precision of any handgun Grace can carry. In practice that means you land two quick headshots where the [B934](/weapons/b934) needs three careful ones, and after Stabilizers one weak-point shot is enough to stagger a standard enemy outright.
 
-## Best Upgrades for the S&S M232
+## Which Upgrade Path to Choose
 
-Upgrade priority changes how the M232 feels. Follow this order:
+Upgrade the M232 in this order and do not spend materials elsewhere:
 
-1. **Stabilizers** — The most important upgrade. A single weak-point shot staggers most common enemies, opening them up for melee follow-ups.
-2. **Capacity** — Increases how many shots you can fire before reloading, which matters in rooms with multiple enemies.
-3. **Power** — Useful for mini-bosses and higher difficulties, but only after the first two upgrades.
+1. **Stabilizers** — the single best upgrade on the weapon. After installing it, one weak-point shot staggers most common enemies, opening them to melee follow-ups and saving ammo.
+2. **Capacity** — pushes the magazine beyond 9 rounds, which matters most in rooms with three to five enemies where reloading mid-fight gets Grace grabbed.
+3. **Power** — the last priority. It helps against armored mini-bosses and on higher difficulties, but only invest once Stabilizers and Capacity are done.
 
-## S&S M232 vs B934
+If you were saving upgrade materials while using the starting B934, spend them here. The M232 is the handgun you keep for the rest of Grace's campaign, so every material invested now pays off for the remaining chapters.
+
+## M232 vs B934: Should You Switch?
+
+Yes — switch immediately. The comparison is not close:
 
 | Feature | B934 | S&S M232 |
 | --- | --- | --- |
 | Damage | Low-Medium | Medium |
 | Capacity | 8 | 9 |
-| Upgrade Path | Basic | Stabilizers change stagger behavior |
-| Best Used | Chapter 1-2 | Rest of campaign |
+| Stability | Low | Highest among Grace's handguns |
+| Stagger Potential | Low | High once Stabilizers installed |
+| Reload Speed | Standard | Faster |
+| Best Used | Chapter 1-2 | Rest of the campaign |
 
-The B934 is serviceable in the opening chapters, but the M232 is better in every meaningful way. Switch as soon as you find it and retire the B934 to backup status.
+The B934 does its job in the opening chapters, but once the M232 is on the counter in Chapter 3 it is better in every meaningful category. Keep the B934 as an emergency backup or dismantle priority, and route all 9mm ammo to the M232 from that point on. For the full breakdown of the starter handgun, read the [B934 guide](/weapons/b934).
 
-## Best Bosses to Use the S&S M232 Against
+## Which Bosses the M232 Is Good Against
 
-### Shadow Ghost
+- **Shadow Ghost** — when it is stunned by light, its weak point is exposed. The M232's precision lets you dump a full magazine into the weak point during each window without wasting rounds.
+- **Blister Borne** — pop its cysts from mid-range with controlled headshots, then swap to the Requiem magnum for the main health bar.
+- **Chunk-encounter adds** — while Leon handles the mini-boss itself, Grace's M232 clears the smaller enemies around similar encounters cheaply with staggers.
+- **Standard enemy rooms** — anything with three to five common enemies dies quickly to stagger-and-melee chains once Stabilizers are installed.
 
-The Shadow Ghost is vulnerable after being stunned by light. The M232's precision lets you pump shots into its weak point during these windows without wasting ammo.
+For major boss health bars the M232 is a support weapon: pair it with the Requiem magnum, using the handgun for adds and the magnum for the boss. Leon's close-range needs are covered by the [MSBG 500 shotgun](/weapons/msbg-500) instead.
 
-### Chunk
+## M232 FAQ
 
-While Leon is the primary character for the Chunk fight, Grace faces similar mini-boss encounters where the M232's stagger helps control smaller enemies while you chip away at the boss.
+**Is the M232 missable?** No. It sits on the main path of the Quartz search sequence in the Bar and Lounge; the counter is unavoidable in Chapter 3.
 
-### Blister Borne
+**What ammo does it use?** Standard 9mm Handgun Ammo — the most common ammo type in Grace's campaign, so the M232 can be your primary weapon without starving your backup.
 
-The M232 is useful for popping Blister Borne cysts from mid-range before switching to the Requiem magnum for the main health bar.
+**Does it have a laser sight?** No. It uses iron sights, but the high precision makes headshots easy once you learn the recoil pattern.
 
-## Tips for Using the S&S M232
+**Should I upgrade the B934 or wait?** Wait. Only upgrade the B934 if you are genuinely stuck in Chapters 1-2 with spare materials; otherwise everything goes into the M232.
 
-- Install Stabilizers first. A single weak-point shot will stagger most common enemies after this upgrade.
-- Use the M232 as your main weapon for the rest of Grace's campaign.
-- Save 9mm ammo for the M232 rather than wasting it on the B934 after you switch.
-- Aim for the head or glowing cysts to trigger staggers and melee follow-ups.
-- Pair with the Requiem magnum for bosses: M232 for adds, Requiem for the boss health bar.
+**Can Leon use the M232?** No. It is exclusive to Grace. Leon relies on the [MSBG 500](/weapons/msbg-500) and his other section-specific weapons.
+
+## More Weapons
+
+- [B934](/weapons/b934) — Grace's starting handgun and what to do with it after the swap.
+- [MSBG 500](/weapons/msbg-500) — Leon's pump-action shotgun from the Care Center Attic.
+- [Weapons Database](/weapons) — stats, locations, and best weapons for every situation.
 
 ## Visual Guide
 
