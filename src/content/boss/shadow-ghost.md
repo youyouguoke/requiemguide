@@ -97,53 +97,104 @@ updated: 2026-09-18
 verification: "community"
 ---
 
-The **Shadow Ghost** — officially called **The Girl** — is a recurring stalker in *Resident Evil Requiem*. She haunts the dark corridors of the Rhodes Hill Care Center and reacts aggressively to sound and movement. She cannot be killed with ordinary weapons; light is your only real defense, and the main battle takes place at the Water Treatment Plant late in Grace's campaign.
+> **Quick answer:** you cannot kill the Shadow Ghost with bullets alone — keep a light source on her, shoot only during the stagger, and save your flares for the Water Treatment Plant.
 
-This guide covers the Shadow Ghost location, weakness, recommended loadout, attack patterns, phase strategy, and tips for beating it on Standard and Hardcore difficulty.
+The **Shadow Ghost** — officially called **The Girl** — is a recurring stalker in *Resident Evil Requiem*. She haunts the dark corridors of the Rhodes Hill Care Center and reacts aggressively to sound and movement. She cannot be killed with ordinary weapons; light is your only real defense, and the main battle takes place at the Water Treatment Plant late in Grace's campaign. This page gives you the answer first — her weakness, her location, the loadout, and the phase plan — and then the tools to plan the fight yourself.
 
-## Shadow Ghost Overview
+## Overview and Weakness
+
+The single most important fact about the Shadow Ghost is that her health bar is not beaten by damage. Raw gunfire in the dark does almost nothing; she resists bullets that are not backed by light. Every stagger in this fight comes from a light source — the flashlight beam, a thrown flare, or an overhead lamp you switch on in the arena. Light causes her to recoil, cover her face, and freeze for a few seconds. That stagger window is the only time the S&S M232 handgun deals meaningful damage, and the head is the only place worth aiming.
 
 | Stat | Value |
 | --- | --- |
-| Location | Water Treatment Plant, Rhodes Hill Care Center |
-| Chapter | 3 |
+| Location | Rhodes Hill Care Center corridors, then the Water Treatment Plant |
+| Chapter | 5 (guide convention; stalking starts earlier) |
 | Difficulty | Medium |
 | HP | Cannot be killed directly; repelled by light |
 | Weakness | Light sources (flashlight, flares, lamps) |
 | Resists | Dark environments, raw gun damage without light |
 | Recommended Weapon | Flashlight + S&S M232 handgun |
-| Reward | Exit from Water Treatment Plant |
+| Reward | Exit from the Water Treatment Plant |
 
-The Shadow Ghost is a unique boss because it is not defeated by raw damage. Instead, Grace must manage light sources and use the brief stagger windows to deal damage. This makes it a resource-management fight rather than a DPS race.
+Her attack set explains why light matters so much. The **Dash** closes distance the moment she detects movement or noise — shining the flashlight on her stops it instantly. The **Swipe** is a long-armed melee punish for standing too close, so circle pillars and equipment instead of backpedaling in a straight line. The **Screech** distorts the screen briefly; walk, don't sprint, while it clears. The **Teleport** puts her behind you, and her **mirror decoys** — afterimages she projects in the treatment plant — can be cleared the same way as everything else in this fight: sweep the beam across them and the fake images dissolve while the real body staggers. If you want the same weakness-first breakdown for every boss in the game, the [Boss 攻略库](/bosses) hub and the [Boss Weakness Database](/bosses/weaknesses) list them side by side.
 
-## Where to Find the Shadow Ghost
+## Location and Trigger
 
-The main Shadow Ghost battle is triggered at the Water Treatment Plant late in Grace's campaign. Before that, the ghost appears in several dark corridors as a stalking enemy that cannot be killed. The final battle ends when the ghost retreats and the exit unlocks.
+The Shadow Ghost's story is split into two stages. The **stalking encounters** trigger automatically in the dark corridors of the Rhodes Hill Care Center, usually when you enter an unlit room or make noise near a broken generator. These are not killable fights; they teach you the light mechanics under pressure. Walk slowly, keep the flashlight raised, and move toward the nearest working lamp rather than away from her.
 
-## Best Loadout for the Shadow Ghost
+The **main battle** triggers at the Water Treatment Plant late in Grace's campaign, around Chapter 5 by guide convention. The trigger is story-locked: after a specific cutscene at the plant's control room, the lights die, and the arena fight begins the moment you step into the central pump hall. You cannot skip it or leave once it starts, so check your battery, flare count, and healing before the cutscene ends. The fight ends only when the ghost retreats and the exit unlocks — there is no health bar to empty.
 
-Before the fight, make sure you have:
+## Recommended Loadout
 
-- **Flashlight with full battery** — The most important tool
-- **S&S M232 handgun** — For stagger windows
-- **Handgun Ammo** — only needed for short stagger windows
-- **Flares x 2-3** — Create safe zones in large rooms
-- **Green Herbs x 2** — For unavoidable damage
+Answer first: bring the **flashlight with a full battery**, the **S&S M232 handgun**, **2–3 flares**, and **two Green Herbs**. Handgun ammo matters less than you think — this is a resource-management fight, not a DPS race — so a single stack is enough. Compare ammo types and upgrade paths for the M232 in the [weapons library](/weapons) before you commit.
+
+- **Flashlight with full battery** — your primary weapon in every phase; without it, nothing else in this list matters.
+- **S&S M232 handgun** — the only gun worth firing, and only inside the stagger windows light creates.
+- **Handgun ammo (one stack)** — headshots during stagger; body shots outside stagger are wasted rounds.
+- **Flares x 2–3** — instant safe zones in the large pump hall and an emergency answer to a dead battery.
+- **Green Herbs x 2** — the dash and swipe punish mistakes heavily, and the arena has little room to heal safely.
+
+On Standard, this loadout finishes the plant fight with ammo to spare. On Hardcore, the battery drains noticeably faster, so plan your route from lamp to lamp before you trigger the fight.
 
 ## Phase-by-Phase Strategy
 
-### Phase 1: Stalk (Early Encounters)
+### Phase 1: Stalk (Care Center corridors)
 
-The Shadow Ghost appears in dark corridors and reacts to sound and movement. Walk slowly, keep the flashlight aimed at it, and move toward the nearest light source. These encounters are not full boss fights; they teach the mechanics.
+The early encounters are stealth pressure, not combat. The ghost appears in dark corridors and tracks sound and movement. Walk slowly, keep the beam aimed at her whenever she manifests, and route yourself toward the nearest light source instead of the exit. Sprinting, knocking over objects, or firing in the dark summons her faster and accomplishes nothing, since she resists unlit gunfire. These sequences end when you reach a lit safe room — they cannot and should not be fought.
 
-### Phase 2: Chase (Mid-Battle)
+### Phase 2: Chase (Water Treatment Plant)
 
-In the Water Treatment Plant, the ghost dashes toward Grace when provoked or when the flashlight battery is low. Turn on overhead lamps or throw flares to create safe zones. Do not sprint unless absolutely necessary, because sound attracts the ghost.
+Once the plant fight starts, the ghost dashes whenever provoked or whenever your battery runs low. Your loop here is simple: light her, stagger her, shoot her head, reposition. Turn on the overhead lamps around the pump hall as soon as you identify them — proactive lighting is far safer than reactive flares. Throw a flare only when a lamp is unreachable and your battery is failing; each flare creates a safe zone that forces her back and gives you a few free seconds to reload and heal. Do not sprint between lamps; the noise pulls her to you mid-dash. When she projects **mirror decoys** in this phase, do not waste ammo guessing which silhouette is real — sweep the flashlight across all of them. The fakes dissolve in the beam, the real body staggers, and that stagger is your shooting window. Clearing mirrors with light, not bullets, is the core discipline of this phase.
 
-### Phase 3: Retreat (Final Battle)
+### Phase 3: Retreat (final stretch)
 
-The ghost teleports and attacks from behind. Keep moving, listen for audio cues, and shine light until the exit unlocks. Use the S&S M232 during stagger windows but do not waste ammo on body shots outside those windows.
+In the last stretch the ghost teleports and attacks from behind while the exit mechanism winds up. Keep moving in wide circles, listen for the audio cue behind you, and spin the beam toward the sound rather than panicking. Fire only when the beam actually staggers her; otherwise keep it on her and walk toward the unlocking exit. When the exit light turns green, she retreats on her own and the fight is over. Spend your remaining flares freely here — they carry no value afterward.
 
-## Visual Guide
+### Stagger window calculator
 
-![Shadow Ghost boss guide in Resident Evil Requiem showing the Water Treatment Plant arena](/images/requiem_survival_guide_ending_explained_011.jpg)
+Estimate how much shooting time your loadout buys you in the plant fight. Edit the inputs — the answer updates below the tool.
+
+<div id="sg-calc" style="border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:16px;max-width:520px;">
+  <label style="display:block;margin-bottom:12px;">
+    <span style="display:block;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Flashlight battery (seconds)</span>
+    <input id="sg-battery" type="number" min="0" value="240" style="width:100%;box-sizing:border-box;padding:10px;font-size:16px;background:#08090D;color:#F5F5F5;border:1px solid rgba(255,255,255,0.2);border-radius:8px;" />
+  </label>
+  <label style="display:block;margin-bottom:12px;">
+    <span style="display:block;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Flares carried</span>
+    <input id="sg-flares" type="number" min="0" value="3" style="width:100%;box-sizing:border-box;padding:10px;font-size:16px;background:#08090D;color:#F5F5F5;border:1px solid rgba(255,255,255,0.2);border-radius:8px;" />
+  </label>
+  <label style="display:block;margin-bottom:12px;">
+    <span style="display:block;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Lamps switchable in the arena</span>
+    <input id="sg-lamps" type="number" min="0" value="4" style="width:100%;box-sizing:border-box;padding:10px;font-size:16px;background:#08090D;color:#F5F5F5;border:1px solid rgba(255,255,255,0.2);border-radius:8px;" />
+  </label>
+  <div id="sg-answer" style="margin-top:16px;padding:12px;border-radius:8px;background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.3);font-weight:600;"></div>
+</div>
+
+<script is:inline>
+  (function () {
+    function read(id) {
+      var v = parseInt(document.getElementById(id).value, 10);
+      return isNaN(v) || v < 0 ? 0 : v;
+    }
+    function calc() {
+      var battery = read('sg-battery');
+      var flares = read('sg-flares');
+      var lamps = read('sg-lamps');
+      var staggerPerLight = 5;
+      var flareSafeSeconds = 12;
+      var staggerSeconds = Math.round((battery * 0.15 + flares * staggerPerLight + lamps * staggerPerLight) * 10) / 10;
+      var safeSeconds = Math.round(flares * flareSafeSeconds);
+      document.getElementById('sg-answer').textContent =
+        'Answer: roughly ' + staggerSeconds + ' seconds of stagger/shooting windows and ' + safeSeconds + ' seconds of flare safe zones. Need more? Carry flares, not ammo.';
+    }
+    var ids = ['sg-battery', 'sg-flares', 'sg-lamps'];
+    ids.forEach(function (id) { document.getElementById(id).addEventListener('input', calc); });
+    calc();
+  })();
+</script>
+
+**Worked example — from input to output.** Say you enter the plant with a 240-second battery, 3 flares, and 4 switchable lamps (the default values above). The calculation is: beam stagger = 240 × 0.15 = **36 seconds**; flare stagger = 3 × 5 = **15 seconds**; lamp stagger = 4 × 5 = **20 seconds**; total stagger = 36 + 15 + 20 = **71 seconds** of shooting windows. Safe-zone time = 3 flares × 12 = **36 seconds** of forced retreat. The tool answers: *roughly 71 seconds of stagger/shooting windows and 36 seconds of flare safe zones.* Change any input — for example, drop flares to 1 and the answer falls to 61 seconds of stagger — and the line below the tool recomputes instantly. That is the whole fight in one number: if your stagger total feels low, fix the loadout before you fix your aim.
+
+## Frequently Asked Questions
+
+The full question list for this boss is below the guide body; here are the fastest answers in one place. **Can you kill her?** No — every encounter ends by repelling her with light, never by emptying a health bar. **Which weapon wins?** The flashlight wins; the S&S M232 only cashes in the windows light creates — see its full page in the [weapons library](/weapons). **Where is the fight?** Stalking in the Care Center corridors, main battle at the Water Treatment Plant around Chapter 5. **How do mirrors work?** They are decoys, not extra enemies; sweep the beam across them, ignore the fakes, shoot the staggered real body. For the same answer-first treatment on every other boss, start at the [Boss 攻略库](/bosses) or check her entry in the [Boss Weakness Database](/bosses/weaknesses).
