@@ -16,7 +16,7 @@ const roleTypeLabels: Record<string, string> = {
 
 export async function getStaticPaths() {
   const characters = await getCollection('character');
-  const roles = ['main', 'playable', 'supporting', 'antagonist', 'bosses'];
+  const roles = ['main', 'playable', 'supporting', 'bosses'];
   const paths: Array<{ params: { slug: string }; props: { character?: CollectionEntry<'character'>; role?: string } }> = [];
 
   characters.forEach((character) => {
