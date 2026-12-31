@@ -57,6 +57,8 @@ verification: "corroborated"
 - **S&S M232 or B934 handgun** — backup for distant shots
 - **Green Herbs** — for recovery
 
+Bring a [Red Herb](/items/red-herb) to mix with a Green Herb for a full heal.
+
 ## The Fight
 
 Aim for the **head** — body shots waste ammo against its bulk. Chunk is slow but punishes close range, so kite it around the arena, reload behind cover, and use explosives to stagger it when you need a safe damage window. Grace can skip her optional fight entirely if resources are tight — Leon's Attic encounter is the mandatory one.
