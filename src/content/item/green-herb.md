@@ -38,7 +38,7 @@ Restores a small amount of health.
 
 ## Usage
 
-Use a Green Herb from the inventory to restore health, or combine it with a Red Herb for a stronger healing effect that can also temporarily increase your maximum health.
+Use a Green Herb from the inventory to restore health, or combine it with a [Red Herb](/items/red-herb) for a stronger healing effect that can also temporarily increase your maximum health.
 
 ## Visual Guide
 
