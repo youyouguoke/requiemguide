@@ -114,7 +114,7 @@ This guide covers the Shadow Ghost location, weakness, recommended loadout, atta
 | Recommended Weapon | Flashlight + S&S M232 handgun |
 | Reward | Exit from Water Treatment Plant |
 
-The Shadow Ghost is a unique boss because it is not defeated by raw damage. Instead, Grace must manage light sources and use the brief stagger windows to deal damage. This makes it a resource-management fight rather than a DPS race.
+The Shadow Ghost is a unique boss because it is not defeated by raw damage. Instead, Grace must manage light sources and use the brief stagger windows to deal damage. This makes it a resource-management fight rather than a DPS race. If you prefer a raw-damage check instead, our [titan spinner](/bosses/titan-spinner) guide covers the opposite extreme.
 
 ## Where to Find the Shadow Ghost
 

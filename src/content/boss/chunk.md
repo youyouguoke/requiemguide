@@ -59,7 +59,7 @@ verification: "corroborated"
 
 ## The Fight
 
-Aim for the **head** — body shots waste ammo against its bulk. Chunk is slow but punishes close range, so kite it around the arena, reload behind cover, and use explosives to stagger it when you need a safe damage window. Grace can skip her optional fight entirely if resources are tight — Leon's Attic encounter is the mandatory one.
+Aim for the **head** — body shots waste ammo against its bulk. Chunk is slow but punishes close range, so kite it around the arena, reload behind cover, and use explosives to stagger it when you need a safe damage window. Grace can skip her optional fight entirely if resources are tight — Leon's Attic encounter is the mandatory one. For a later high-damage check, see our [titan spinner](/bosses/titan-spinner) boss guide.
 
 ## FAQ
 
