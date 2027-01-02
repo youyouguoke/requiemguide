@@ -112,7 +112,7 @@ This guide covers the Blister Borne location, weakness, recommended loadout, eve
 | Recommended Weapon | MSBG 500 shotgun |
 | Reward | Church exit / story progression |
 
-The Blister Borne is a mobility-focused boss that rewards patience and accuracy. Unlike Chunk, who can be beaten with raw shotgun damage, the Blister Borne requires you to target specific cysts to make progress.
+The Blister Borne is a mobility-focused boss that rewards patience and accuracy. Unlike Chunk, who can be beaten with raw shotgun damage, the Blister Borne requires you to target specific cysts to make progress. For another weak-point fight later in the game, see our [titan spinner](/bosses/titan-spinner) guide.
 
 ## Where to Find Blister Borne
 
